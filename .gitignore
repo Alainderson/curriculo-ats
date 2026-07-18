@@ -1,0 +1,45 @@
+# OS Files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# IDEs and Editors
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.classpath
+.project
+.settings/
+.nbproject/
+
+# Node / JS Dependencies & Builds
+node_modules/
+/ats-frontend/dist/
+/ats-frontend/node_modules/
+/ats-desktop/node_modules/
+/ats-desktop/dist/
+
+# Java Compilation & Packaging
+/ats-backend/target/
+/ats-backend/bin/
+/ats-backend/src/main/resources/static/*
+!/ats-backend/src/main/resources/static/.gitkeep
+
+# Executables & Packaged Archives
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+*.exe
+ResumeBuilder.jar
+ats-desktop/ResumeBuilder.jar
+ats-desktop/dist/
+dist/
+target/

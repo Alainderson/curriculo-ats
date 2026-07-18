@@ -1,0 +1,84 @@
+========================================================================
+INSTRUÇÕES PARA EXECUTAR O PROJETO RESUME BUILDER LOCALMENTE
+========================================================================
+
+Este projeto agora suporta três modos de execução, sem que você perca a capacidade
+de alterar o código ou rodar em localhost.
+
+Os módulos de código-fonte permanecem intactos nas pastas:
+- ats-backend (Spring Boot Java)
+- ats-frontend (React Vite)
+
+---
+
+MODO 1: APLICATIVO DESKTOP EXECUTÁVEL (.EXE) - RECOMENDADO E INDEPENDENTE
+------------------------------------------------------------------------
+Criamos um aplicativo desktop nativo para o Windows usando o Electron. Ele executa
+o servidor Java de forma oculta em segundo plano e abre em uma janela própria,
+exatamente como um programa convencional do computador.
+
+1. Navegue até a pasta da compilação:
+   c:\dev\PROJETOS\ATS\ats-desktop\dist\ResumeBuilder-win32-x64\
+
+2. Dê dois cliques em:
+   ResumeBuilder.exe
+
+3. O aplicativo abrirá imediatamente na sua própria janela de programa.
+   (Nota: Ao fechar a janela do programa, o servidor Java em segundo plano será
+   finalizado de forma limpa automaticamente).
+
+---
+
+MODO 2: SERVIDOR WEB LOCAL UNIFICADO (FÁCIL EXECUÇÃO NO NAVEGADOR)
+------------------------------------------------------------------------
+Se preferir rodar no navegador padrão sem precisar configurar nada pelo terminal:
+
+1. Vá para a pasta raiz do projeto:
+   c:\dev\PROJETOS\ATS\
+
+2. Dê dois cliques no arquivo:
+   Iniciar.bat
+
+3. Isso abrirá seu navegador padrão em http://localhost:8085 e executará o 
+   servidor Java (ResumeBuilder.jar) em uma janela do Prompt de Comando (CMD).
+   (Para fechar, basta fechar a janela preta do Prompt).
+
+---
+
+MODO 3: MODO DESENVOLVEDOR EM LOCALHOST (FONTES SEPARADAS)
+------------------------------------------------------------------------
+Para fazer manutenções ou desenvolvimento em tempo real com HMR (Hot Module Replacement):
+
+1. Back-end:
+   - Abra um terminal na pasta: cd c:\dev\PROJETOS\ATS\ats-backend
+   - Execute: .\mvnw spring-boot:run
+   - O servidor rodará na porta 8085.
+
+2. Front-end:
+   - Abra um terminal na pasta: cd c:\dev\PROJETOS\ATS\ats-frontend
+   - Execute: npm install (caso seja a primeira vez)
+   - Execute: npm run dev
+   - O Vite iniciará o servidor na porta 5173 ou 5174.
+
+---
+
+COMO GERAR UM NOVO EXECUTÁVEL SE VOCÊ MODIFICAR O CÓDIGO
+------------------------------------------------------------------------
+Se você alterar os arquivos do back-end ou do front-end e quiser gerar um novo
+arquivo `.exe` atualizado com as modificações:
+
+1. Abra um terminal do PowerShell na raiz:
+   cd c:\dev\PROJETOS\ATS
+
+2. Execute o script de empacotamento:
+   .\pacotear.ps1
+   (Isso recria o 'ResumeBuilder.jar' na raiz com o código novo).
+
+3. Vá para a pasta ats-desktop no terminal:
+   cd c:\dev\PROJETOS\ATS\ats-desktop
+
+4. Copie o JAR novo e re-empacote o executável:
+   Copy-Item -Path ..\ResumeBuilder.jar -Destination .\ResumeBuilder.jar -Force
+   npm run package
+
+5. O executável atualizado estará disponível novamente na pasta dist.

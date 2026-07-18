@@ -1,0 +1,1209 @@
+import { useState } from 'react';
+
+const SAMPLE_RESUME = {
+  personalInfo: {
+    name: 'Alain Diniz',
+    title: 'Senior Software Engineer & Tech Lead',
+    email: 'alain.diniz@example.com',
+    phone: '+55 (11) 98765-4321',
+    website: 'github.com/alaindiniz',
+    location: 'São Paulo, SP, Brazil',
+    summary: 'Senior Software Engineer with 8+ years of experience designing and implementing highly scalable distributed backend systems and responsive modern frontends. Specialized in Java, Spring Boot, React, and cloud architectures. Proven track record of leading cross-functional teams and delivering high-impact business products.'
+  },
+  experiences: [
+    {
+      company: 'Tech Solutions Corp',
+      position: 'Senior Software Engineer & Tech Lead',
+      startDate: 'Jan 2022',
+      endDate: 'Present',
+      description: '• Led a team of 5 developers in redesigning the core financial transaction API, improving throughput by 45%.\n• Designed and built dynamic microservices using Spring Boot, Java 17, and PostgreSQL.\n• Established CI/CD pipelines resulting in 60% faster deployment times.'
+    },
+    {
+      company: 'Innovate Web Studio',
+      position: 'Full Stack Developer',
+      startDate: 'Mar 2018',
+      endDate: 'Dec 2021',
+      description: '• Developed high-performance single page applications using React and Node.js.\n• Migrated legacy monolithic Java systems to Spring Cloud microservices.\n• Optimized database queries and indexes, reducing average response latency by 200ms.'
+    }
+  ],
+  education: [
+    {
+      institution: 'Universidade de São Paulo (USP)',
+      degree: 'Bachelor of Science',
+      fieldOfStudy: 'Computer Science',
+      startDate: '2014',
+      endDate: '2018'
+    }
+  ],
+  projects: [
+    {
+      name: 'Automated ATS System',
+      url: 'github.com/ats-builder',
+      description: 'A complete applicant tracking system and resume manager built with Spring Boot, Java 17, React, and Flying Saucer for PDF rendering.'
+    }
+  ],
+  skills: ['Java 17/21', 'Spring Boot', 'React', 'JavaScript (ES6+)', 'PostgreSQL', 'Docker', 'RESTful APIs', 'Microservices', 'Git'],
+  languages: ['Portuguese (Native)', 'English (Fluent)']
+};
+
+const BLANK_RESUME = {
+  personalInfo: {
+    name: '',
+    title: '',
+    email: '',
+    phone: '',
+    website: '',
+    location: '',
+    summary: ''
+  },
+  experiences: [],
+  education: [],
+  projects: [],
+  skills: [],
+  languages: []
+};
+
+function App() {
+  const [activeTab, setActiveTab] = useState('personal');
+  const [resumeData, setResumeData] = useState(SAMPLE_RESUME);
+  const [templateType, setTemplateType] = useState('ATS');
+  const [loading, setLoading] = useState(false);
+  const [skillInput, setSkillInput] = useState('');
+  const [langInput, setLangInput] = useState('');
+
+  // Handle personal info changes
+  const handlePersonalInfoChange = (e) => {
+    const { name, value } = e.target;
+    setResumeData(prev => ({
+      ...prev,
+      personalInfo: {
+        ...prev.personalInfo,
+        [name]: value
+      }
+    }));
+  };
+
+  // Helper for experiences
+  const handleExperienceChange = (index, e) => {
+    const { name, value } = e.target;
+    setResumeData(prev => {
+      const newExps = [...prev.experiences];
+      newExps[index] = { ...newExps[index], [name]: value };
+      return { ...prev, experiences: newExps };
+    });
+  };
+
+  const addExperience = () => {
+    setResumeData(prev => ({
+      ...prev,
+      experiences: [...prev.experiences, { company: '', position: '', startDate: '', endDate: '', description: '' }]
+    }));
+  };
+
+  const removeExperience = (index) => {
+    setResumeData(prev => ({
+      ...prev,
+      experiences: prev.experiences.filter((_, i) => i !== index)
+    }));
+  };
+
+  // Helper for education
+  const handleEducationChange = (index, e) => {
+    const { name, value } = e.target;
+    setResumeData(prev => {
+      const newEdu = [...prev.education];
+      newEdu[index] = { ...newEdu[index], [name]: value };
+      return { ...prev, education: newEdu };
+    });
+  };
+
+  const addEducation = () => {
+    setResumeData(prev => ({
+      ...prev,
+      education: [...prev.education, { institution: '', degree: '', fieldOfStudy: '', startDate: '', endDate: '' }]
+    }));
+  };
+
+  const removeEducation = (index) => {
+    setResumeData(prev => ({
+      ...prev,
+      education: prev.education.filter((_, i) => i !== index)
+    }));
+  };
+
+  // Helper for projects
+  const handleProjectChange = (index, e) => {
+    const { name, value } = e.target;
+    setResumeData(prev => {
+      const newProj = [...prev.projects];
+      newProj[index] = { ...newProj[index], [name]: value };
+      return { ...prev, projects: newProj };
+    });
+  };
+
+  const addProject = () => {
+    setResumeData(prev => ({
+      ...prev,
+      projects: [...prev.projects, { name: '', url: '', description: '' }]
+    }));
+  };
+
+  const removeProject = (index) => {
+    setResumeData(prev => ({
+      ...prev,
+      projects: prev.projects.filter((_, i) => i !== index)
+    }));
+  };
+
+  // Skills handlers
+  const handleAddSkill = (e) => {
+    e.preventDefault();
+    if (skillInput.trim() && !resumeData.skills.includes(skillInput.trim())) {
+      setResumeData(prev => ({
+        ...prev,
+        skills: [...prev.skills, skillInput.trim()]
+      }));
+      setSkillInput('');
+    }
+  };
+
+  const handleRemoveSkill = (skill) => {
+    setResumeData(prev => ({
+      ...prev,
+      skills: prev.skills.filter(s => s !== skill)
+    }));
+  };
+
+  // Languages handlers
+  const handleAddLang = (e) => {
+    e.preventDefault();
+    if (langInput.trim() && !resumeData.languages.includes(langInput.trim())) {
+      setResumeData(prev => ({
+        ...prev,
+        languages: [...prev.languages, langInput.trim()]
+      }));
+      setLangInput('');
+    }
+  };
+
+  const handleRemoveLang = (lang) => {
+    setResumeData(prev => ({
+      ...prev,
+      languages: prev.languages.filter(l => l !== lang)
+    }));
+  };
+
+  // Clear or load sample
+  const clearAll = () => {
+    if (window.confirm('Tem certeza que deseja limpar todo o formulário?')) {
+      setResumeData(BLANK_RESUME);
+    }
+  };
+
+  const loadSample = () => {
+    setResumeData(SAMPLE_RESUME);
+  };
+
+  // Export PDF via backend
+  const handleExportPDF = async () => {
+    setLoading(true);
+    try {
+      const payload = {
+        ...resumeData,
+        templateType: templateType
+      };
+
+      const apiTarget = import.meta.env.DEV 
+        ? 'http://localhost:8085/api/resume/generate' 
+        : '/api/resume/generate';
+
+      const response = await fetch(apiTarget, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) {
+        throw new Error('Falha ao gerar o arquivo PDF.');
+      }
+
+      // Convert to blob and trigger download
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `curriculo_${resumeData.personalInfo.name.toLowerCase().replace(/\s+/g, '_')}.pdf`);
+      document.body.appendChild(link);
+      link.click();
+      link.parentNode.removeChild(link);
+    } catch (error) {
+      console.error(error);
+      alert('Erro ao exportar PDF. Certifique-se de que o backend Java está rodando na porta 8085.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="app-layout">
+      {loading && (
+        <div className="loading-overlay">
+          <div className="spinner"></div>
+          <div className="loading-text">Gerando currículo em formato PDF...</div>
+        </div>
+      )}
+
+      {/* Header */}
+      <header className="app-header">
+        <div className="logo">
+          <div className="logo-icon">R</div>
+          <span className="logo-text">ResumeBuilder</span>
+        </div>
+        <div className="header-actions">
+          <div className="template-selector">
+            <label htmlFor="select-template">Template:</label>
+            <select 
+              id="select-template"
+              className="template-select" 
+              value={templateType} 
+              onChange={(e) => setTemplateType(e.target.value)}
+            >
+              <option value="ATS">ATS Otimizado</option>
+              <option value="EUROPASS">Modelo Europass</option>
+              <option value="MODERN">Moderno / Criativo</option>
+              <option value="EXECUTIVE">Executivo / Clássico</option>
+              <option value="MINIMALIST">Minimalista</option>
+            </select>
+          </div>
+          <button className="btn btn-secondary" onClick={loadSample}>Carregar Exemplo</button>
+          <button className="btn btn-secondary btn-danger" onClick={clearAll}>Limpar</button>
+          <button 
+            className="btn btn-primary" 
+            onClick={handleExportPDF}
+            disabled={!resumeData.personalInfo.name}
+          >
+            Exportar PDF
+          </button>
+        </div>
+      </header>
+
+      {/* Editor & Preview Split Panel */}
+      <div className="workspace">
+        
+        {/* Left Form Panel */}
+        <aside className="form-panel">
+          <nav className="form-tabs">
+            <button 
+              className={`tab-btn ${activeTab === 'personal' ? 'active' : ''}`}
+              onClick={() => setActiveTab('personal')}
+            >
+              Info Pessoal
+            </button>
+            <button 
+              className={`tab-btn ${activeTab === 'experience' ? 'active' : ''}`}
+              onClick={() => setActiveTab('experience')}
+            >
+              Experiência
+            </button>
+            <button 
+              className={`tab-btn ${activeTab === 'education' ? 'active' : ''}`}
+              onClick={() => setActiveTab('education')}
+            >
+              Educação
+            </button>
+            <button 
+              className={`tab-btn ${activeTab === 'projects' ? 'active' : ''}`}
+              onClick={() => setActiveTab('projects')}
+            >
+              Projetos
+            </button>
+            <button 
+              className={`tab-btn ${activeTab === 'skills' ? 'active' : ''}`}
+              onClick={() => setActiveTab('skills')}
+            >
+              Competências
+            </button>
+          </nav>
+
+          <div className="form-content">
+            
+            {/* Personal Info Tab */}
+            <div className={`form-section ${activeTab === 'personal' ? 'active' : ''}`}>
+              <h2 className="form-title">Informações Pessoais</h2>
+              <div className="form-grid">
+                <div className="form-group form-group-full">
+                  <label htmlFor="input-name">Nome Completo</label>
+                  <input 
+                    type="text" 
+                    id="input-name"
+                    name="name" 
+                    className="input-field" 
+                    value={resumeData.personalInfo.name} 
+                    onChange={handlePersonalInfoChange}
+                    placeholder="Ex: Alain Diniz"
+                  />
+                </div>
+                <div className="form-group form-group-full">
+                  <label htmlFor="input-title">Cargo / Título Profissional</label>
+                  <input 
+                    type="text" 
+                    id="input-title"
+                    name="title" 
+                    className="input-field" 
+                    value={resumeData.personalInfo.title} 
+                    onChange={handlePersonalInfoChange}
+                    placeholder="Ex: Senior Software Engineer"
+                  />
+                </div>
+                <div className="form-group">
+                  <label htmlFor="input-email">E-mail</label>
+                  <input 
+                    type="email" 
+                    id="input-email"
+                    name="email" 
+                    className="input-field" 
+                    value={resumeData.personalInfo.email} 
+                    onChange={handlePersonalInfoChange}
+                    placeholder="Ex: alain@email.com"
+                  />
+                </div>
+                <div className="form-group">
+                  <label htmlFor="input-phone">Telefone</label>
+                  <input 
+                    type="text" 
+                    id="input-phone"
+                    name="phone" 
+                    className="input-field" 
+                    value={resumeData.personalInfo.phone} 
+                    onChange={handlePersonalInfoChange}
+                    placeholder="Ex: (11) 99999-9999"
+                  />
+                </div>
+                <div className="form-group">
+                  <label htmlFor="input-website">Website / Portfolio</label>
+                  <input 
+                    type="text" 
+                    id="input-website"
+                    name="website" 
+                    className="input-field" 
+                    value={resumeData.personalInfo.website} 
+                    onChange={handlePersonalInfoChange}
+                    placeholder="Ex: github.com/username"
+                  />
+                </div>
+                <div className="form-group">
+                  <label htmlFor="input-location">Localização</label>
+                  <input 
+                    type="text" 
+                    id="input-location"
+                    name="location" 
+                    className="input-field" 
+                    value={resumeData.personalInfo.location} 
+                    onChange={handlePersonalInfoChange}
+                    placeholder="Ex: São Paulo, SP"
+                  />
+                </div>
+                <div className="form-group form-group-full">
+                  <label htmlFor="input-summary">Resumo Profissional</label>
+                  <textarea 
+                    id="input-summary"
+                    name="summary" 
+                    className="input-field" 
+                    value={resumeData.personalInfo.summary} 
+                    onChange={handlePersonalInfoChange}
+                    placeholder="Fale brevemente sobre sua carreira e conquistas..."
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Experience Tab */}
+            <div className={`form-section ${activeTab === 'experience' ? 'active' : ''}`}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
+                <h2 className="form-title" style={{ margin: 0 }}>Experiência Profissional</h2>
+                <button className="btn btn-secondary btn-small" onClick={addExperience}>+ Adicionar</button>
+              </div>
+              <div className="repeater-container">
+                {resumeData.experiences.map((exp, index) => (
+                  <div key={index} className="repeater-card">
+                    <div className="repeater-card-header">
+                      <span className="repeater-number">Experiência #{index + 1}</span>
+                      <button className="btn btn-danger btn-small" onClick={() => removeExperience(index)}>Excluir</button>
+                    </div>
+                    <div className="form-grid">
+                      <div className="form-group">
+                        <label htmlFor={`exp-company-${index}`}>Empresa</label>
+                        <input 
+                          type="text" 
+                          id={`exp-company-${index}`}
+                          name="company" 
+                          className="input-field" 
+                          value={exp.company} 
+                          onChange={(e) => handleExperienceChange(index, e)}
+                          placeholder="Empresa"
+                        />
+                      </div>
+                      <div className="form-group">
+                        <label htmlFor={`exp-pos-${index}`}>Cargo</label>
+                        <input 
+                          type="text" 
+                          id={`exp-pos-${index}`}
+                          name="position" 
+                          className="input-field" 
+                          value={exp.position} 
+                          onChange={(e) => handleExperienceChange(index, e)}
+                          placeholder="Cargo"
+                        />
+                      </div>
+                      <div className="form-group">
+                        <label htmlFor={`exp-start-${index}`}>Início</label>
+                        <input 
+                          type="text" 
+                          id={`exp-start-${index}`}
+                          name="startDate" 
+                          className="input-field" 
+                          value={exp.startDate} 
+                          onChange={(e) => handleExperienceChange(index, e)}
+                          placeholder="Ex: Jan 2020"
+                        />
+                      </div>
+                      <div className="form-group">
+                        <label htmlFor={`exp-end-${index}`}>Fim</label>
+                        <input 
+                          type="text" 
+                          id={`exp-end-${index}`}
+                          name="endDate" 
+                          className="input-field" 
+                          value={exp.endDate} 
+                          onChange={(e) => handleExperienceChange(index, e)}
+                          placeholder="Ex: Presente"
+                        />
+                      </div>
+                      <div className="form-group form-group-full">
+                        <label htmlFor={`exp-desc-${index}`}>Descrição / Conquistas</label>
+                        <textarea 
+                          id={`exp-desc-${index}`}
+                          name="description" 
+                          className="input-field" 
+                          value={exp.description} 
+                          onChange={(e) => handleExperienceChange(index, e)}
+                          placeholder="Dica: use bullet points (•) para melhor legibilidade"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Education Tab */}
+            <div className={`form-section ${activeTab === 'education' ? 'active' : ''}`}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
+                <h2 className="form-title" style={{ margin: 0 }}>Formação Acadêmica</h2>
+                <button className="btn btn-secondary btn-small" onClick={addEducation}>+ Adicionar</button>
+              </div>
+              <div className="repeater-container">
+                {resumeData.education.map((edu, index) => (
+                  <div key={index} className="repeater-card">
+                    <div className="repeater-card-header">
+                      <span className="repeater-number">Educação #{index + 1}</span>
+                      <button className="btn btn-danger btn-small" onClick={() => removeEducation(index)}>Excluir</button>
+                    </div>
+                    <div className="form-grid">
+                      <div className="form-group form-group-full">
+                        <label htmlFor={`edu-inst-${index}`}>Instituição</label>
+                        <input 
+                          type="text" 
+                          id={`edu-inst-${index}`}
+                          name="institution" 
+                          className="input-field" 
+                          value={edu.institution} 
+                          onChange={(e) => handleEducationChange(index, e)}
+                          placeholder="Instituição"
+                        />
+                      </div>
+                      <div className="form-group">
+                        <label htmlFor={`edu-degree-${index}`}>Grau / Diploma</label>
+                        <input 
+                          type="text" 
+                          id={`edu-degree-${index}`}
+                          name="degree" 
+                          className="input-field" 
+                          value={edu.degree} 
+                          onChange={(e) => handleEducationChange(index, e)}
+                          placeholder="Ex: Bacharelado, Tecnólogo"
+                        />
+                      </div>
+                      <div className="form-group">
+                        <label htmlFor={`edu-field-${index}`}>Curso / Área</label>
+                        <input 
+                          type="text" 
+                          id={`edu-field-${index}`}
+                          name="fieldOfStudy" 
+                          className="input-field" 
+                          value={edu.fieldOfStudy} 
+                          onChange={(e) => handleEducationChange(index, e)}
+                          placeholder="Ex: Ciência da Computação"
+                        />
+                      </div>
+                      <div className="form-group">
+                        <label htmlFor={`edu-start-${index}`}>Início</label>
+                        <input 
+                          type="text" 
+                          id={`edu-start-${index}`}
+                          name="startDate" 
+                          className="input-field" 
+                          value={edu.startDate} 
+                          onChange={(e) => handleEducationChange(index, e)}
+                          placeholder="Ano"
+                        />
+                      </div>
+                      <div className="form-group">
+                        <label htmlFor={`edu-end-${index}`}>Fim (ou previsão)</label>
+                        <input 
+                          type="text" 
+                          id={`edu-end-${index}`}
+                          name="endDate" 
+                          className="input-field" 
+                          value={edu.endDate} 
+                          onChange={(e) => handleEducationChange(index, e)}
+                          placeholder="Ano"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Projects Tab */}
+            <div className={`form-section ${activeTab === 'projects' ? 'active' : ''}`}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
+                <h2 className="form-title" style={{ margin: 0 }}>Projetos</h2>
+                <button className="btn btn-secondary btn-small" onClick={addProject}>+ Adicionar</button>
+              </div>
+              <div className="repeater-container">
+                {resumeData.projects.map((proj, index) => (
+                  <div key={index} className="repeater-card">
+                    <div className="repeater-card-header">
+                      <span className="repeater-number">Projeto #{index + 1}</span>
+                      <button className="btn btn-danger btn-small" onClick={() => removeProject(index)}>Excluir</button>
+                    </div>
+                    <div className="form-grid">
+                      <div className="form-group">
+                        <label htmlFor={`proj-name-${index}`}>Nome do Projeto</label>
+                        <input 
+                          type="text" 
+                          id={`proj-name-${index}`}
+                          name="name" 
+                          className="input-field" 
+                          value={proj.name} 
+                          onChange={(e) => handleProjectChange(index, e)}
+                          placeholder="Nome"
+                        />
+                      </div>
+                      <div className="form-group">
+                        <label htmlFor={`proj-url-${index}`}>Link (GitHub / Demo)</label>
+                        <input 
+                          type="text" 
+                          id={`proj-url-${index}`}
+                          name="url" 
+                          className="input-field" 
+                          value={proj.url} 
+                          onChange={(e) => handleProjectChange(index, e)}
+                          placeholder="Link"
+                        />
+                      </div>
+                      <div className="form-group form-group-full">
+                        <label htmlFor={`proj-desc-${index}`}>Descrição</label>
+                        <textarea 
+                          id={`proj-desc-${index}`}
+                          name="description" 
+                          className="input-field" 
+                          value={proj.description} 
+                          onChange={(e) => handleProjectChange(index, e)}
+                          placeholder="Descreva o que o projeto faz e tecnologias usadas"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Skills & Languages Tab */}
+            <div className={`form-section ${activeTab === 'skills' ? 'active' : ''}`}>
+              <h2 className="form-title">Competências e Idiomas</h2>
+              
+              <div className="tag-input-container" style={{ marginBottom: '2.5rem' }}>
+                <label htmlFor="input-new-skill" style={{ fontWeight: 500, color: 'var(--text-secondary)' }}>Competências / Tecnologias</label>
+                <form onSubmit={handleAddSkill} className="tag-input-row">
+                  <input 
+                    type="text" 
+                    id="input-new-skill"
+                    className="input-field"
+                    value={skillInput}
+                    onChange={(e) => setSkillInput(e.target.value)}
+                    placeholder="Ex: Spring Boot, React, Docker..."
+                  />
+                  <button type="submit" className="btn btn-secondary">Adicionar</button>
+                </form>
+                <div className="tag-list">
+                  {resumeData.skills.map((skill, index) => (
+                    <span key={index} className="tag-pill">
+                      {skill}
+                      <span className="tag-remove" onClick={() => handleRemoveSkill(skill)}>&times;</span>
+                    </span>
+                  ))}
+                  {resumeData.skills.length === 0 && <span style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>Nenhuma competência adicionada.</span>}
+                </div>
+              </div>
+
+              <div className="tag-input-container">
+                <label htmlFor="input-new-lang" style={{ fontWeight: 500, color: 'var(--text-secondary)' }}>Idiomas</label>
+                <form onSubmit={handleAddLang} className="tag-input-row">
+                  <input 
+                    type="text" 
+                    id="input-new-lang"
+                    className="input-field"
+                    value={langInput}
+                    onChange={(e) => setLangInput(e.target.value)}
+                    placeholder="Ex: Inglês (Fluente)..."
+                  />
+                  <button type="submit" className="btn btn-secondary">Adicionar</button>
+                </form>
+                <div className="tag-list">
+                  {resumeData.languages.map((lang, index) => (
+                    <span key={index} className="tag-pill">
+                      {lang}
+                      <span className="tag-remove" onClick={() => handleRemoveLang(lang)}>&times;</span>
+                    </span>
+                  ))}
+                  {resumeData.languages.length === 0 && <span style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>Nenhum idioma adicionado.</span>}
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </aside>
+
+        {/* Right Live Preview Panel */}
+        <main className="preview-panel">
+          <div className="preview-header">
+            <span className="preview-title">Visualização em Tempo Real</span>
+            <span style={{ fontSize: '0.85rem' }}>Visualização padrão A4</span>
+          </div>
+
+          <div className={`resume-paper theme-${templateType.toLowerCase()}`}>
+            
+            {/* ==========================================
+                TEMPLATE: ATS OPTIMIZED (ATS)
+                ========================================== */}
+            {templateType === 'ATS' && (
+              <>
+                <div className="ats-name">{resumeData.personalInfo.name || 'Seu Nome'}</div>
+                <div className="ats-title">{resumeData.personalInfo.title || 'Seu Cargo'}</div>
+                <div className="ats-contact">
+                  {resumeData.personalInfo.email && <span style={{ marginRight: '10px' }}>{resumeData.personalInfo.email}</span>}
+                  {resumeData.personalInfo.phone && <span style={{ marginRight: '10px' }}>| {resumeData.personalInfo.phone}</span>}
+                  {resumeData.personalInfo.location && <span style={{ marginRight: '10px' }}>| {resumeData.personalInfo.location}</span>}
+                  {resumeData.personalInfo.website && <span>| {resumeData.personalInfo.website}</span>}
+                </div>
+
+                {resumeData.personalInfo.summary && (
+                  <div className="ats-section">
+                    <div className="ats-section-title">Resumo Profissional</div>
+                    <div className="ats-desc">{resumeData.personalInfo.summary}</div>
+                  </div>
+                )}
+
+                {resumeData.experiences.length > 0 && (
+                  <div className="ats-section">
+                    <div className="ats-section-title">Experiência</div>
+                    {resumeData.experiences.map((exp, index) => (
+                      <div key={index} className="ats-item">
+                        <div className="ats-item-header">
+                          <span>{exp.position} - {exp.company}</span>
+                          <span>{exp.startDate} - {exp.endDate || 'Presente'}</span>
+                        </div>
+                        {exp.description && <div className="ats-desc">{exp.description}</div>}
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {resumeData.education.length > 0 && (
+                  <div className="ats-section">
+                    <div className="ats-section-title">Educação</div>
+                    {resumeData.education.map((edu, index) => (
+                      <div key={index} className="ats-item">
+                        <div className="ats-item-header">
+                          <span>{edu.institution}</span>
+                          <span>{edu.startDate} - {edu.endDate}</span>
+                        </div>
+                        <div className="ats-item-subtitle">{edu.degree} em {edu.fieldOfStudy}</div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {resumeData.projects.length > 0 && (
+                  <div className="ats-section">
+                    <div className="ats-section-title">Projetos</div>
+                    {resumeData.projects.map((proj, index) => (
+                      <div key={index} className="ats-item">
+                        <div className="ats-item-header">
+                          <span>{proj.name}</span>
+                          {proj.url && <span>{proj.url}</span>}
+                        </div>
+                        {proj.description && <div className="ats-desc">{proj.description}</div>}
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {resumeData.skills.length > 0 && (
+                  <div className="ats-section">
+                    <div className="ats-section-title">Competências</div>
+                    <div style={{ fontSize: '0.9rem' }}>{resumeData.skills.join(', ')}</div>
+                  </div>
+                )}
+
+                {resumeData.languages.length > 0 && (
+                  <div className="ats-section">
+                    <div className="ats-section-title">Idiomas</div>
+                    <div style={{ fontSize: '0.9rem' }}>{resumeData.languages.join(', ')}</div>
+                  </div>
+                )}
+              </>
+            )}
+
+            {/* ==========================================
+                TEMPLATE: EUROPASS
+                ========================================== */}
+            {templateType === 'EUROPASS' && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', width: '100%' }}>
+                
+                {/* Header Row */}
+                <div className="ep-grid">
+                  <div className="ep-left" style={{ fontSize: '10px' }}>Curriculum Vitae</div>
+                  <div className="ep-right">
+                    <div className="ep-name">{resumeData.personalInfo.name || 'Seu Nome'}</div>
+                    <div className="ep-title">{resumeData.personalInfo.title || 'Seu Cargo'}</div>
+                    {resumeData.personalInfo.email && (
+                      <div className="ep-contact-item">
+                        <span className="ep-contact-lbl">E-mail: </span>{resumeData.personalInfo.email}
+                      </div>
+                    )}
+                    {resumeData.personalInfo.phone && (
+                      <div className="ep-contact-item">
+                        <span className="ep-contact-lbl">Telefone: </span>{resumeData.personalInfo.phone}
+                      </div>
+                    )}
+                    {resumeData.personalInfo.location && (
+                      <div className="ep-contact-item">
+                        <span className="ep-contact-lbl">Endereço: </span>{resumeData.personalInfo.location}
+                      </div>
+                    )}
+                    {resumeData.personalInfo.website && (
+                      <div className="ep-contact-item">
+                        <span className="ep-contact-lbl">Website: </span>{resumeData.personalInfo.website}
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Profile Summary */}
+                {resumeData.personalInfo.summary && (
+                  <div className="ep-grid">
+                    <div className="ep-left">Sobre mim</div>
+                    <div className="ep-right">
+                      <div className="ep-item-desc" style={{ marginTop: 0 }}>{resumeData.personalInfo.summary}</div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Experience */}
+                {resumeData.experiences.length > 0 && (
+                  <div className="ep-grid">
+                    <div className="ep-left">Experiência</div>
+                    <div className="ep-right">
+                      {resumeData.experiences.map((exp, index) => (
+                        <div key={index} className="ep-item">
+                          <div className="ep-item-title">{exp.position}</div>
+                          <div className="ep-item-sub">{exp.company}</div>
+                          <div className="ep-item-date">{exp.startDate} - {exp.endDate || 'Presente'}</div>
+                          {exp.description && <p className="ep-item-desc">{exp.description}</p>}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Education */}
+                {resumeData.education.length > 0 && (
+                  <div className="ep-grid">
+                    <div className="ep-left">Formação</div>
+                    <div className="ep-right">
+                      {resumeData.education.map((edu, index) => (
+                        <div key={index} className="ep-item">
+                          <div className="ep-item-title">{edu.degree} em {edu.fieldOfStudy}</div>
+                          <div className="ep-item-sub">{edu.institution}</div>
+                          <div className="ep-item-date">{edu.startDate} - {edu.endDate}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Projects */}
+                {resumeData.projects.length > 0 && (
+                  <div className="ep-grid">
+                    <div className="ep-left">Projetos</div>
+                    <div className="ep-right">
+                      {resumeData.projects.map((proj, index) => (
+                        <div key={index} className="ep-item">
+                          <div className="ep-item-title">{proj.name}</div>
+                          {proj.url && <div className="ep-item-sub">{proj.url}</div>}
+                          {proj.description && <p className="ep-item-desc">{proj.description}</p>}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Skills */}
+                {resumeData.skills.length > 0 && (
+                  <div className="ep-grid">
+                    <div className="ep-left">Competências</div>
+                    <div className="ep-right">
+                      <div className="ep-tags">
+                        {resumeData.skills.map((skill, index) => (
+                          <span key={index} className="ep-tag">{skill}</span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Languages */}
+                {resumeData.languages.length > 0 && (
+                  <div className="ep-grid">
+                    <div className="ep-left">Idiomas</div>
+                    <div className="ep-right">
+                      <div className="ep-tags">
+                        {resumeData.languages.map((lang, index) => (
+                          <span key={index} className="ep-tag">{lang}</span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+              </div>
+            )}
+
+            {/* ==========================================
+                TEMPLATE: MODERN / CREATIVE (MODERN)
+                ========================================== */}
+            {templateType === 'MODERN' && (
+              <>
+                {/* Left Sidebar */}
+                <div className="mod-sidebar">
+                  <div className="mod-side-title">Contato</div>
+                  {resumeData.personalInfo.email && (
+                    <div className="mod-contact-item">
+                      <span className="mod-contact-lbl">Email</span>
+                      {resumeData.personalInfo.email}
+                    </div>
+                  )}
+                  {resumeData.personalInfo.phone && (
+                    <div className="mod-contact-item">
+                      <span className="mod-contact-lbl">Telefone</span>
+                      {resumeData.personalInfo.phone}
+                    </div>
+                  )}
+                  {resumeData.personalInfo.location && (
+                    <div className="mod-contact-item">
+                      <span className="mod-contact-lbl">Localização</span>
+                      {resumeData.personalInfo.location}
+                    </div>
+                  )}
+                  {resumeData.personalInfo.website && (
+                    <div className="mod-contact-item">
+                      <span className="mod-contact-lbl">Website</span>
+                      {resumeData.personalInfo.website}
+                    </div>
+                  )}
+
+                  {resumeData.skills.length > 0 && (
+                    <>
+                      <div className="mod-side-title">Competências</div>
+                      <div className="mod-tags">
+                        {resumeData.skills.map((skill, index) => (
+                          <span key={index} className="mod-tag">{skill}</span>
+                        ))}
+                      </div>
+                    </>
+                  )}
+
+                  {resumeData.languages.length > 0 && (
+                    <>
+                      <div className="mod-side-title">Idiomas</div>
+                      <div className="mod-tags">
+                        {resumeData.languages.map((lang, index) => (
+                          <span key={index} className="mod-tag">{lang}</span>
+                        ))}
+                      </div>
+                    </>
+                  )}
+                </div>
+
+                {/* Right Main Body */}
+                <div className="mod-main">
+                  <div className="mod-name">{resumeData.personalInfo.name || 'Seu Nome'}</div>
+                  <div className="mod-title">{resumeData.personalInfo.title || 'Seu Cargo'}</div>
+
+                  {resumeData.personalInfo.summary && (
+                    <div className="mod-section">
+                      <div className="mod-section-title">Perfil</div>
+                      <p className="res-summary" style={{ fontSize: '0.85rem', color: '#475569' }}>{resumeData.personalInfo.summary}</p>
+                    </div>
+                  )}
+
+                  {resumeData.experiences.length > 0 && (
+                    <div className="mod-section">
+                      <div className="mod-section-title">Experiência</div>
+                      {resumeData.experiences.map((exp, index) => (
+                        <div key={index} className="mod-item">
+                          <div className="mod-item-hdr">
+                            <span>{exp.position} na {exp.company}</span>
+                            <span className="mod-item-date">{exp.startDate} - {exp.endDate || 'Presente'}</span>
+                          </div>
+                          <div className="mod-item-sub">{exp.company}</div>
+                          {exp.description && <p className="mod-desc">{exp.description}</p>}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {resumeData.education.length > 0 && (
+                    <div className="mod-section">
+                      <div className="mod-section-title">Educação</div>
+                      {resumeData.education.map((edu, index) => (
+                        <div key={index} className="mod-item">
+                          <div className="mod-item-hdr">
+                            <span>{edu.degree} em {edu.fieldOfStudy}</span>
+                            <span className="mod-item-date">{edu.startDate} - {edu.endDate}</span>
+                          </div>
+                          <div className="mod-item-sub">{edu.institution}</div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {resumeData.projects.length > 0 && (
+                    <div className="mod-section">
+                      <div className="mod-section-title">Projetos</div>
+                      {resumeData.projects.map((proj, index) => (
+                        <div key={index} className="mod-item">
+                          <div className="mod-item-hdr">
+                            <span>{proj.name}</span>
+                            {proj.url && <span className="mod-item-date">{proj.url}</span>}
+                          </div>
+                          {proj.description && <p className="mod-desc">{proj.description}</p>}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </>
+            )}
+
+            {/* ==========================================
+                TEMPLATE: EXECUTIVE / CLASSIC
+                ========================================== */}
+            {templateType === 'EXECUTIVE' && (
+              <>
+                <div className="exe-hdr">
+                  <div className="exe-name">{resumeData.personalInfo.name || 'Seu Nome'}</div>
+                  <div className="exe-title">{resumeData.personalInfo.title || 'Seu Cargo'}</div>
+                  <div className="exe-contact">
+                    {resumeData.personalInfo.email && <span>{resumeData.personalInfo.email}</span>}
+                    {resumeData.personalInfo.phone && <span>• {resumeData.personalInfo.phone}</span>}
+                    {resumeData.personalInfo.location && <span>• {resumeData.personalInfo.location}</span>}
+                    {resumeData.personalInfo.website && <span>• {resumeData.personalInfo.website}</span>}
+                  </div>
+                </div>
+
+                {resumeData.personalInfo.summary && (
+                  <div className="exe-section">
+                    <div className="exe-section-title">Resumo Executivo</div>
+                    <p className="exe-desc" style={{ marginTop: 0 }}>{resumeData.personalInfo.summary}</p>
+                  </div>
+                )}
+
+                {resumeData.experiences.length > 0 && (
+                  <div className="exe-section">
+                    <div className="exe-section-title">Experiência Profissional</div>
+                    {resumeData.experiences.map((exp, index) => (
+                      <div key={index} className="exe-item">
+                        <div className="exe-item-hdr">
+                          <span>{exp.position}</span>
+                          <span className="exe-item-date">{exp.startDate} - {exp.endDate || 'Presente'}</span>
+                        </div>
+                        <div className="exe-item-sub">{exp.company}</div>
+                        {exp.description && <p className="exe-desc">{exp.description}</p>}
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {resumeData.education.length > 0 && (
+                  <div className="exe-section">
+                    <div className="exe-section-title">Formação</div>
+                    {resumeData.education.map((edu, index) => (
+                      <div key={index} className="exe-item">
+                        <div className="exe-item-hdr">
+                          <span>{edu.degree} em {edu.fieldOfStudy}</span>
+                          <span className="exe-item-date">{edu.startDate} - {edu.endDate}</span>
+                        </div>
+                        <div className="exe-item-sub">{edu.institution}</div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {resumeData.projects.length > 0 && (
+                  <div className="exe-section">
+                    <div className="exe-section-title">Projetos Selecionados</div>
+                    {resumeData.projects.map((proj, index) => (
+                      <div key={index} className="exe-item">
+                        <div className="exe-item-hdr">
+                          <span>{proj.name}</span>
+                          {proj.url && <span className="exe-item-date">{proj.url}</span>}
+                        </div>
+                        {proj.description && <p className="exe-desc">{proj.description}</p>}
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {resumeData.skills.length > 0 && (
+                  <div className="exe-section">
+                    <div className="exe-section-title">Competências Principais</div>
+                    <div className="exe-inline-list">{resumeData.skills.join('  |  ')}</div>
+                  </div>
+                )}
+
+                {resumeData.languages.length > 0 && (
+                  <div className="exe-section">
+                    <div className="exe-section-title">Idiomas</div>
+                    <div className="exe-inline-list">{resumeData.languages.join('  |  ')}</div>
+                  </div>
+                )}
+              </>
+            )}
+
+            {/* ==========================================
+                TEMPLATE: MINIMALIST
+                ========================================== */}
+            {templateType === 'MINIMALIST' && (
+              <>
+                <div className="min-name">{resumeData.personalInfo.name || 'Seu Nome'}</div>
+                <div className="min-title">{resumeData.personalInfo.title || 'Seu Cargo'}</div>
+                <div className="min-contact">
+                  {resumeData.personalInfo.email && <span>{resumeData.personalInfo.email}</span>}
+                  {resumeData.personalInfo.phone && <span>{resumeData.personalInfo.phone}</span>}
+                  {resumeData.personalInfo.location && <span>{resumeData.personalInfo.location}</span>}
+                  {resumeData.personalInfo.website && <span>{resumeData.personalInfo.website}</span>}
+                </div>
+
+                {resumeData.personalInfo.summary && (
+                  <div className="min-section">
+                    <div className="min-section-title">Resumo</div>
+                    <p className="min-desc" style={{ marginTop: 0 }}>{resumeData.personalInfo.summary}</p>
+                  </div>
+                )}
+
+                {resumeData.experiences.length > 0 && (
+                  <div className="min-section">
+                    <div className="min-section-title">Experiência</div>
+                    {resumeData.experiences.map((exp, index) => (
+                      <div key={index} className="min-item">
+                        <div className="min-item-hdr">
+                          <span>{exp.position}</span>
+                          <span className="min-item-date">{exp.startDate} - {exp.endDate || 'Presente'}</span>
+                        </div>
+                        <div className="min-item-sub">{exp.company}</div>
+                        {exp.description && <p className="min-desc">{exp.description}</p>}
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {resumeData.education.length > 0 && (
+                  <div className="min-section">
+                    <div className="min-section-title">Educação</div>
+                    {resumeData.education.map((edu, index) => (
+                      <div key={index} className="min-item">
+                        <div className="min-item-hdr">
+                          <span>{edu.degree} em {edu.fieldOfStudy}</span>
+                          <span className="min-item-date">{edu.startDate} - {edu.endDate}</span>
+                        </div>
+                        <div className="min-item-sub">{edu.institution}</div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {resumeData.projects.length > 0 && (
+                  <div className="min-section">
+                    <div className="min-section-title">Projetos</div>
+                    {resumeData.projects.map((proj, index) => (
+                      <div key={index} className="min-item">
+                        <div className="min-item-hdr">
+                          <span>{proj.name}</span>
+                          {proj.url && <span className="min-item-date">{proj.url}</span>}
+                        </div>
+                        {proj.description && <p className="min-desc">{proj.description}</p>}
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {resumeData.skills.length > 0 && (
+                  <div className="min-section">
+                    <div className="min-section-title">Habilidades</div>
+                    <div className="min-tags">
+                      {resumeData.skills.map((skill, index) => (
+                        <span key={index} className="min-tag">{skill}</span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {resumeData.languages.length > 0 && (
+                  <div className="min-section">
+                    <div className="min-section-title">Idiomas</div>
+                    <div className="min-tags">
+                      {resumeData.languages.map((lang, index) => (
+                        <span key={index} className="min-tag">{lang}</span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </>
+            )}
+
+          </div>
+        </main>
+
+      </div>
+    </div>
+  );
+}
+
+export default App;

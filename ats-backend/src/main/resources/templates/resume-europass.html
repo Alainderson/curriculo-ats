@@ -1,0 +1,200 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>Europass Resume</title>
+    <style type="text/css">
+        @page {
+            size: A4;
+            margin: 1.5cm;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #333333;
+            line-height: 1.4;
+            font-size: 9.5pt;
+            margin: 0;
+            padding: 0;
+        }
+        .main-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .left-cell {
+            width: 28%;
+            padding-right: 15px;
+            vertical-align: top;
+            text-align: right;
+            border-right: 1px solid #d2d7db;
+            color: #005fa9;
+            font-weight: bold;
+            font-size: 9pt;
+            text-transform: uppercase;
+        }
+        .right-cell {
+            width: 72%;
+            padding-left: 20px;
+            padding-bottom: 20px;
+            vertical-align: top;
+        }
+        .header-name {
+            font-size: 22pt;
+            font-weight: bold;
+            color: #005fa9;
+            margin: 0;
+        }
+        .header-title {
+            font-size: 12pt;
+            color: #4d4d4d;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        .contact-row {
+            margin-bottom: 5px;
+            font-size: 9pt;
+            color: #555555;
+        }
+        .contact-label {
+            font-weight: bold;
+            color: #005fa9;
+        }
+        .section-row {
+            margin-top: 15px;
+        }
+        .item-title {
+            font-weight: bold;
+            font-size: 10pt;
+            color: #333333;
+        }
+        .item-subtitle {
+            color: #005fa9;
+            font-weight: bold;
+            margin-top: 2px;
+        }
+        .item-date {
+            color: #777777;
+            font-size: 8.5pt;
+            margin-top: 2px;
+        }
+        .item-desc {
+            margin-top: 5px;
+            font-size: 9pt;
+            color: #4d4d4d;
+            white-space: pre-line;
+            text-align: justify;
+        }
+        .skill-group {
+            margin-bottom: 8px;
+        }
+        .skill-tag {
+            display: inline-block;
+            background-color: #f0f4f8;
+            color: #005fa9;
+            padding: 3px 6px;
+            margin-right: 4px;
+            margin-bottom: 4px;
+            border-radius: 2px;
+            font-size: 8.5pt;
+            border: 1px solid #d0e0ed;
+        }
+        .divider {
+            height: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <table class="main-table">
+        <!-- Personal Info Header -->
+        <tr>
+            <td class="left-cell">
+                <div style="font-size: 11pt; color: #005fa9; margin-top: 10px;">CURRICULUM VITAE</div>
+            </td>
+            <td class="right-cell">
+                <div class="header-name" th:text="${resume.personalInfo.name}">John Doe</div>
+                <div class="header-title" th:text="${resume.personalInfo.title}">Software Engineer</div>
+                
+                <div class="contact-row" th:if="${resume.personalInfo.email != null and !resume.personalInfo.email.isEmpty()}">
+                    <span class="contact-label">Email:</span> <span th:text="${resume.personalInfo.email}">john@email.com</span>
+                </div>
+                <div class="contact-row" th:if="${resume.personalInfo.phone != null and !resume.personalInfo.phone.isEmpty()}">
+                    <span class="contact-label">Phone:</span> <span th:text="${resume.resume.personalInfo.phone}">+1 234 567</span>
+                </div>
+                <div class="contact-row" th:if="${resume.personalInfo.location != null and !resume.personalInfo.location.isEmpty()}">
+                    <span class="contact-label">Address:</span> <span th:text="${resume.personalInfo.location}">New York</span>
+                </div>
+                <div class="contact-row" th:if="${resume.personalInfo.website != null and !resume.personalInfo.website.isEmpty()}">
+                    <span class="contact-label">Website:</span> <span th:text="${resume.personalInfo.website}">portfolio.com</span>
+                </div>
+            </td>
+        </tr>
+
+        <!-- Summary -->
+        <tr th:if="${resume.personalInfo.summary != null and !resume.personalInfo.summary.isEmpty()}">
+            <td class="left-cell" style="margin-top: 10px;">About Me</td>
+            <td class="right-cell">
+                <div class="item-desc" th:text="${resume.personalInfo.summary}">Summary text goes here.</div>
+            </td>
+        </tr>
+
+        <!-- Experience -->
+        <tr th:if="${resume.experiences != null and !resume.experiences.isEmpty()}">
+            <td class="left-cell">Work Experience</td>
+            <td class="right-cell">
+                <div class="section-row" th:each="exp, iter : ${resume.experiences}" th:style="${iter.index == 0} ? 'margin-top: 0;' : 'margin-top: 15px;'">
+                    <div class="item-title" th:text="${exp.position}">Position</div>
+                    <div class="item-subtitle" th:text="${exp.company}">Company</div>
+                    <div class="item-date" th:text="${exp.startDate + ' - ' + (exp.endDate != null and !exp.endDate.isEmpty() ? exp.endDate : 'Present')}">Jan 2020 - Present</div>
+                    <div class="item-desc" th:text="${exp.description}">Description</div>
+                </div>
+            </td>
+        </tr>
+
+        <!-- Education -->
+        <tr th:if="${resume.education != null and !resume.education.isEmpty()}">
+            <td class="left-cell">Education and Training</td>
+            <td class="right-cell">
+                <div class="section-row" th:each="edu, iter : ${resume.education}" th:style="${iter.index == 0} ? 'margin-top: 0;' : 'margin-top: 15px;'">
+                    <div class="item-title" th:text="${edu.degree + ' in ' + edu.fieldOfStudy}">Degree</div>
+                    <div class="item-subtitle" th:text="${edu.institution}">Institution</div>
+                    <div class="item-date" th:text="${edu.startDate + ' - ' + edu.endDate}">2016 - 2020</div>
+                </div>
+            </td>
+        </tr>
+
+        <!-- Projects -->
+        <tr th:if="${resume.projects != null and !resume.projects.isEmpty()}">
+            <td class="left-cell">Projects</td>
+            <td class="right-cell">
+                <div class="section-row" th:each="proj, iter : ${resume.projects}" th:style="${iter.index == 0} ? 'margin-top: 0;' : 'margin-top: 15px;'">
+                    <div class="item-title" th:text="${proj.name}">Project Name</div>
+                    <div class="item-subtitle" th:if="${proj.url != null and !proj.url.isEmpty()}" th:text="${proj.url}">Link</div>
+                    <div class="item-desc" th:text="${proj.description}">Description</div>
+                </div>
+            </td>
+        </tr>
+
+        <!-- Skills -->
+        <tr th:if="${resume.skills != null and !resume.skills.isEmpty()}">
+            <td class="left-cell">Personal Skills</td>
+            <td class="right-cell">
+                <div class="skill-group">
+                    <span class="skill-tag" th:each="skill : ${resume.skills}" th:text="${skill}">Java</span>
+                </div>
+            </td>
+        </tr>
+
+        <!-- Languages -->
+        <tr th:if="${resume.languages != null and !resume.languages.isEmpty()}">
+            <td class="left-cell">Languages</td>
+            <td class="right-cell">
+                <div class="skill-group">
+                    <span class="skill-tag" th:each="lang : ${resume.languages}" th:text="${lang}">English</span>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>
