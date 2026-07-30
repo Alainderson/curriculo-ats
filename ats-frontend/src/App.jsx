@@ -8,22 +8,29 @@ const SAMPLE_RESUME = {
     phone: '(+55) 61 99272-0914',
     website: 'linkedin.com/in/alaindersondev/',
     location: 'São Carlos, Brasil (Disponível para modelo Remoto)',
-    summary: 'Desenvolvedor Power Platform com forte experiência em criação de soluções corporativas focadas em automação inteligente, integração de sistemas e otimização de processos de negócio. Atuação sólida em Microsoft Power Automate (Cloud e Desktop), configuração de fluxos automatizados e consumo de APIs REST e conectores integrados (como Typeform, Zoom, Calendly, entre outros). Experiência em governança, Center of Excellence (CoE) e gerenciamento de ambientes da plataforma. Vivência com SharePoint, Microsoft 365, Microsoft Teams e Dataverse, unindo visão analítica, facilidade para trabalho em equipe e forte compromisso com a entrega de resultados de alta qualidade.'
+    summary: 'Sou desenvolvedor Power Platform com sólida experiência em criar soluções que agilizam processos e melhoram a tomada de decisão. Na Serasa Experian, consolidei e mantive aplicações distribuídas por diversos setores, entregando:\n\n• Power Apps Canvas: interfaces intuitivas, componentes reutilizáveis e lógica de negócio bem estruturada\n• Power Automate: fluxos de aprovação e integrações REST que reduziram em até 30% o tempo de validação de solicitações\n• Power BI: modelagem de dados, medidas DAX e relatórios interativos\n\nIntegro SharePoint, Excel e Dataverse para fornecer dashboards e processos automatizados de ponta a ponta. Busco novos desafios onde posso aplicar automação inteligente, melhores práticas ágeis e governança de dados para gerar alto impacto.'
   },
   experiences: [
     {
       company: 'Serasa Experian',
-      position: 'Analista Financeiro',
-      startDate: '31/10/2025',
-      endDate: 'Atual',
-      description: '• Execução e validação de cálculos de remuneração variável utilizando SQL no ambiente Databricks (Azure), garantindo precisão e rastreabilidade.\n• Desenvolvimento de automações, relatórios e dashboards em Excel, Power BI e Tableau para suporte ao planejamento comercial.\n• Atuação em processos com foco na governança e integridade dos dados utilizados pela organização.'
+      position: 'Analista de Remuneração Variável Pleno',
+      startDate: 'Nov de 2025',
+      endDate: 'Presente',
+      description: '• Responsável pela execução e validação de cálculos de remuneração variável com base em dados de vendas, metas e carteiras. Atua na manipulação e cruzamento de grandes volumes de dados utilizando SQL no ambiente Databricks (Azure), garantindo precisão e rastreabilidade.\n• Desenvolvimento de automações, relatórios e dashboards em Excel, Power BI e Tableau para suporte ao planejamento comercial.\n• Atuação em processos com foco na governança e integridade dos dados organizacionais.'
     },
     {
       company: 'Serasa Experian',
-      position: 'Analista de Software',
-      startDate: '01/09/2024',
-      endDate: '31/10/2025',
-      description: '• Desenvolvimento e manutenção de soluções na Microsoft Power Platform, com foco em automação avançada de processos por meio de fluxos no Power Automate (Cloud e Desktop).\n• Configuração e integração de sistemas corporativos via APIs REST e conectores personalizados do Power Automate (incluindo serviços como Typeform, Zoom e Calendly).\n• Reformulação da base de dados corporativa, estruturando fontes centralizadas e integradas com SharePoint, Microsoft 365 e Dataverse, o que eliminou gargalos críticos e agilizou fluxos de trabalho.\n• Atuação ativa na gestão de soluções, governança e ambientes (CoE) da plataforma, assegurando eficiência, padronização e escalabilidade nos projetos entregues.\n• Participação em reuniões técnicas com áreas parceiras para levantamento de requisitos, mapeamento, otimização e documentação de processos de negócio.'
+      position: 'Analista de Planejamento Operacional I',
+      startDate: 'Set de 2024',
+      endDate: 'Nov de 2025',
+      description: '• Analista com foco no desenvolvimento de soluções dentro da Microsoft Power Platform. Minha experiência envolve a criação e manutenção de aplicativos no Power Apps, automatização de processos por meio de fluxos no Power Automate (Cloud e Desktop).\n• Configuração e integração de sistemas corporativos via APIs REST e conectores personalizados do Power Automate (incluindo serviços como Typeform, Zoom e Calendly).\n• Reformulação da base de dados corporativa, estruturando fontes centralizadas com SharePoint, Microsoft 365 e Dataverse.'
+    },
+    {
+      company: 'Serasa Experian',
+      position: 'Assistente de Capacitação II',
+      startDate: 'Nov de 2022',
+      endDate: 'Set de 2024',
+      description: '• Como Assistente de Capacitação, atuei no desenvolvimento e manutenção de aplicativos Power Apps voltados para otimização de processos internos.\n• Destaque para o desenvolvimento de fluxos automatizados e integração de dados com SharePoint e Excel, melhorando o controle e a eficiência das atividades organizacionais.'
     }
   ],
   education: [
@@ -37,9 +44,10 @@ const SAMPLE_RESUME = {
   ],
   projects: [],
   skills: [
-    'Microsoft Power Automate',
-    'Power Apps',
-    'Power BI',
+    'Microsoft Power Platform',
+    'Power Apps Canvas',
+    'Power Automate (Cloud/Desktop)',
+    'Power BI (DAX / Medidas)',
     'Dataverse',
     'Power Query',
     'APIs REST',
@@ -47,9 +55,9 @@ const SAMPLE_RESUME = {
     'Microsoft 365',
     'Microsoft Teams',
     'Governança e CoE',
+    'SQL',
     'C#',
     '.NET',
-    'SQL',
     'Excel',
     'Tableau',
     'Azure Databricks'
