@@ -154,20 +154,20 @@
                 </div>
                 
                 <!-- Contact Section -->
-                <div class="sidebar-title">Contact</div>
+                <div class="sidebar-title">Contato</div>
                 
                 <div class="sidebar-contact" th:if="${resume.personalInfo.email != null and !resume.personalInfo.email.isEmpty()}">
-                    <span class="sidebar-contact-label">Email</span>
+                    <span class="sidebar-contact-label">E-mail</span>
                     <span th:text="${resume.personalInfo.email}">john@email.com</span>
                 </div>
                 
                 <div class="sidebar-contact" th:if="${resume.personalInfo.phone != null and !resume.personalInfo.phone.isEmpty()}">
-                    <span class="sidebar-contact-label">Phone</span>
+                    <span class="sidebar-contact-label">Telefone</span>
                     <span th:text="${resume.personalInfo.phone}">+1 (555) 123</span>
                 </div>
                 
                 <div class="sidebar-contact" th:if="${resume.personalInfo.location != null and !resume.personalInfo.location.isEmpty()}">
-                    <span class="sidebar-contact-label">Location</span>
+                    <span class="sidebar-contact-label">Localização</span>
                     <span th:text="${resume.personalInfo.location}">New York, NY</span>
                 </div>
                 
@@ -177,13 +177,13 @@
                 </div>
 
                 <!-- Skills Section -->
-                <div class="sidebar-title" th:if="${resume.skills != null and !resume.skills.isEmpty()}">Skills</div>
+                <div class="sidebar-title" th:if="${resume.skills != null and !resume.skills.isEmpty()}">Competências</div>
                 <div th:if="${resume.skills != null and !resume.skills.isEmpty()}">
                     <span class="sidebar-tag" th:each="skill : ${resume.skills}" th:text="${skill}">Java</span>
                 </div>
 
                 <!-- Languages Section -->
-                <div class="sidebar-title" th:if="${resume.languages != null and !resume.languages.isEmpty()}">Languages</div>
+                <div class="sidebar-title" th:if="${resume.languages != null and !resume.languages.isEmpty()}">Idiomas</div>
                 <div th:if="${resume.languages != null and !resume.languages.isEmpty()}">
                     <span class="sidebar-tag" th:each="lang : ${resume.languages}" th:text="${lang}">English</span>
                 </div>
@@ -199,7 +199,7 @@
 
                 <!-- Summary Section -->
                 <div th:if="${resume.personalInfo.summary != null and !resume.personalInfo.summary.isEmpty()}">
-                    <div class="section-title">Profile</div>
+                    <div class="section-title">Resumo Profissional</div>
                     <div class="summary-text" th:text="${resume.personalInfo.summary}">
                         Summary text goes here.
                     </div>
@@ -207,11 +207,11 @@
 
                 <!-- Experience Section -->
                 <div th:if="${resume.experiences != null and !resume.experiences.isEmpty()}">
-                    <div class="section-title">Experience</div>
+                    <div class="section-title">Experiência</div>
                     <div class="item" th:each="exp : ${resume.experiences}">
                         <div class="item-header">
-                            <span class="item-title" th:text="${exp.position + ' at ' + exp.company}">Position at Company</span>
-                            <span class="item-date" th:text="${exp.startDate + ' - ' + (exp.endDate != null and !exp.endDate.isEmpty() ? exp.endDate : 'Present')}">Jan 2020 - Present</span>
+                            <span class="item-title" th:text="${exp.position + ' na ' + exp.company}">Position at Company</span>
+                            <span class="item-date" th:text="${exp.startDate + ' - ' + (exp.endDate != null and !exp.endDate.isEmpty() ? exp.endDate : 'Presente')}">Jan 2020 - Presente</span>
                             <div class="clear"></div>
                         </div>
                         <div class="item-description" th:text="${exp.description}">
@@ -222,10 +222,10 @@
 
                 <!-- Education Section -->
                 <div th:if="${resume.education != null and !resume.education.isEmpty()}">
-                    <div class="section-title">Education</div>
+                    <div class="section-title">Formação Acadêmica</div>
                     <div class="item" th:each="edu : ${resume.education}">
                         <div class="item-header">
-                            <span class="item-title" th:text="${edu.degree + ' in ' + edu.fieldOfStudy}">Degree</span>
+                            <span class="item-title" th:text="${edu.degree + ' em ' + edu.fieldOfStudy}">Degree</span>
                             <span class="item-date" th:text="${edu.startDate + ' - ' + edu.endDate}">2016 - 2020</span>
                             <div class="clear"></div>
                         </div>
@@ -235,7 +235,7 @@
 
                 <!-- Projects Section -->
                 <div th:if="${resume.projects != null and !resume.projects.isEmpty()}">
-                    <div class="section-title">Projects</div>
+                    <div class="section-title">Projetos</div>
                     <div class="item" th:each="proj : ${resume.projects}">
                         <div class="item-header">
                             <span class="item-title" th:text="${proj.name}">Project Name</span>
