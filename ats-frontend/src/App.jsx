@@ -2,48 +2,59 @@ import { useState } from 'react';
 
 const SAMPLE_RESUME = {
   personalInfo: {
-    name: 'Alain Diniz',
-    title: 'Senior Software Engineer & Tech Lead',
-    email: 'alain.diniz@example.com',
-    phone: '+55 (11) 98765-4321',
-    website: 'github.com/alaindiniz',
-    location: 'São Paulo, SP, Brazil',
-    summary: 'Senior Software Engineer with 8+ years of experience designing and implementing highly scalable distributed backend systems and responsive modern frontends. Specialized in Java, Spring Boot, React, and cloud architectures. Proven track record of leading cross-functional teams and delivering high-impact business products.'
+    name: 'Alainderson De Souza Barroso',
+    title: 'Desenvolvedor Power Platform',
+    email: 'alaindersonsouza@gmail.com',
+    phone: '(+55) 61 99272-0914',
+    website: 'linkedin.com/in/alaindersondev/',
+    location: 'São Carlos, Brasil (Disponível para modelo Remoto)',
+    summary: 'Desenvolvedor Power Platform com forte experiência em criação de soluções corporativas focadas em automação inteligente, integração de sistemas e otimização de processos de negócio. Atuação sólida em Microsoft Power Automate (Cloud e Desktop), configuração de fluxos automatizados e consumo de APIs REST e conectores integrados (como Typeform, Zoom, Calendly, entre outros). Experiência em governança, Center of Excellence (CoE) e gerenciamento de ambientes da plataforma. Vivência com SharePoint, Microsoft 365, Microsoft Teams e Dataverse, unindo visão analítica, facilidade para trabalho em equipe e forte compromisso com a entrega de resultados de alta qualidade.'
   },
   experiences: [
     {
-      company: 'Tech Solutions Corp',
-      position: 'Senior Software Engineer & Tech Lead',
-      startDate: 'Jan 2022',
-      endDate: 'Present',
-      description: '• Led a team of 5 developers in redesigning the core financial transaction API, improving throughput by 45%.\n• Designed and built dynamic microservices using Spring Boot, Java 17, and PostgreSQL.\n• Established CI/CD pipelines resulting in 60% faster deployment times.'
+      company: 'Serasa Experian',
+      position: 'Analista Financeiro',
+      startDate: '31/10/2025',
+      endDate: 'Atual',
+      description: '• Execução e validação de cálculos de remuneração variável utilizando SQL no ambiente Databricks (Azure), garantindo precisão e rastreabilidade.\n• Desenvolvimento de automações, relatórios e dashboards em Excel, Power BI e Tableau para suporte ao planejamento comercial.\n• Atuação em processos com foco na governança e integridade dos dados utilizados pela organização.'
     },
     {
-      company: 'Innovate Web Studio',
-      position: 'Full Stack Developer',
-      startDate: 'Mar 2018',
-      endDate: 'Dec 2021',
-      description: '• Developed high-performance single page applications using React and Node.js.\n• Migrated legacy monolithic Java systems to Spring Cloud microservices.\n• Optimized database queries and indexes, reducing average response latency by 200ms.'
+      company: 'Serasa Experian',
+      position: 'Analista de Software',
+      startDate: '01/09/2024',
+      endDate: '31/10/2025',
+      description: '• Desenvolvimento e manutenção de soluções na Microsoft Power Platform, com foco em automação avançada de processos por meio de fluxos no Power Automate (Cloud e Desktop).\n• Configuração e integração de sistemas corporativos via APIs REST e conectores personalizados do Power Automate (incluindo serviços como Typeform, Zoom e Calendly).\n• Reformulação da base de dados corporativa, estruturando fontes centralizadas e integradas com SharePoint, Microsoft 365 e Dataverse, o que eliminou gargalos críticos e agilizou fluxos de trabalho.\n• Atuação ativa na gestão de soluções, governança e ambientes (CoE) da plataforma, assegurando eficiência, padronização e escalabilidade nos projetos entregues.\n• Participação em reuniões técnicas com áreas parceiras para levantamento de requisitos, mapeamento, otimização e documentação de processos de negócio.'
     }
   ],
   education: [
     {
-      institution: 'Universidade de São Paulo (USP)',
-      degree: 'Bachelor of Science',
-      fieldOfStudy: 'Computer Science',
-      startDate: '2014',
-      endDate: '2018'
+      institution: 'Cruzeiro Do Sul',
+      degree: 'Tecnólogo',
+      fieldOfStudy: 'Análise e Desenvolvimento de Sistemas',
+      startDate: '2022',
+      endDate: '2024'
     }
   ],
-  projects: [
-    {
-      name: 'Automated ATS System',
-      url: 'github.com/ats-builder',
-      description: 'A complete applicant tracking system and resume manager built with Spring Boot, Java 17, React, and Flying Saucer for PDF rendering.'
-    }
+  projects: [],
+  skills: [
+    'Microsoft Power Automate',
+    'Power Apps',
+    'Power BI',
+    'Dataverse',
+    'Power Query',
+    'APIs REST',
+    'SharePoint',
+    'Microsoft 365',
+    'Microsoft Teams',
+    'Governança e CoE',
+    'C#',
+    '.NET',
+    'SQL',
+    'Excel',
+    'Tableau',
+    'Azure Databricks'
   ],
-  skills: ['Java 17/21', 'Spring Boot', 'React', 'JavaScript (ES6+)', 'PostgreSQL', 'Docker', 'RESTful APIs', 'Microservices', 'Git'],
-  languages: ['Portuguese (Native)', 'English (Fluent)']
+  languages: []
 };
 
 const BLANK_RESUME = {
