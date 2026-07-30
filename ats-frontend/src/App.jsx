@@ -16,21 +16,21 @@ const SAMPLE_RESUME = {
       position: 'Analista de Remuneração Variável Pleno',
       startDate: 'Nov de 2025',
       endDate: 'Presente',
-      description: '• Responsável pela execução e validação de cálculos de remuneração variável com base em dados de vendas, metas e carteiras. Atua na manipulação e cruzamento de grandes volumes de dados utilizando SQL no ambiente Databricks (Azure), garantindo precisão e rastreabilidade.\n• Desenvolvimento de automações, relatórios e dashboards em Excel, Power BI e Tableau para suporte ao planejamento comercial.\n• Atuação em processos com foco na governança e integridade dos dados organizacionais.'
+      description: '• Responsável pela execução e validação de cálculos de remuneração variável com base em dados de vendas, metas e carteiras. Atua na manipulação e cruzamento de grandes volumes de dados utilizando SQL no ambiente Databricks (Azure).\n• Foco constante no desenvolvimento de soluções utilizando Power Apps para criar interfaces rápidas e automatizadas de controle e auditoria de metas, aproveitando minhas habilidades de desenvolvimento low-code.\n• Desenvolvimento de dashboards no Power BI, Excel e Tableau para suporte analítico à governança de dados organizacionais.'
     },
     {
       company: 'Serasa Experian',
       position: 'Analista de Planejamento Operacional I',
       startDate: 'Set de 2024',
       endDate: 'Nov de 2025',
-      description: '• Analista com foco no desenvolvimento de soluções dentro da Microsoft Power Platform. Minha experiência envolve a criação e manutenção de aplicativos no Power Apps, automatização de processos por meio de fluxos no Power Automate (Cloud e Desktop).\n• Configuração e integração de sistemas corporativos via APIs REST e conectores personalizados do Power Automate (incluindo serviços como Typeform, Zoom e Calendly).\n• Reformulação da base de dados corporativa, estruturando fontes centralizadas com SharePoint, Microsoft 365 e Dataverse.'
+      description: '• Atuação amplamente voltada ao desenvolvimento de soluções low-code robustas em Microsoft Power Apps (Canvas), aproveitando minhas habilidades para criar interfaces intuitivas e sistemas integrados.\n• Automatização de fluxos de processos de ponta a ponta utilizando Power Automate (Cloud e Desktop) e integrações via APIs REST com plataformas parceiras (como Typeform, Zoom e Calendly).\n• Reestruturação de bases de dados integrando SharePoint, Microsoft 365 e Dataverse, reduzindo gargalos operacionais críticos e otimizando a rotina operacional das equipes.'
     },
     {
       company: 'Serasa Experian',
       position: 'Assistente de Capacitação II',
       startDate: 'Nov de 2022',
       endDate: 'Set de 2024',
-      description: '• Como Assistente de Capacitação, atuei no desenvolvimento e manutenção de aplicativos Power Apps voltados para otimização de processos internos.\n• Destaque para o desenvolvimento de fluxos automatizados e integração de dados com SharePoint e Excel, melhorando o controle e a eficiência das atividades organizacionais.'
+      description: '• Atuação com foco principal no desenvolvimento e manutenção de aplicativos corporativos em Power Apps para suprir necessidades de automatização e gerenciamento interno de equipes e treinamentos.\n• Utilização de fluxos do Power Automate e conexões com SharePoint e Excel para controle ágil de dados organizacionais, eliminando de forma definitiva os antigos controles por papel.'
     }
   ],
   education: [
@@ -42,7 +42,23 @@ const SAMPLE_RESUME = {
       endDate: '2024'
     }
   ],
-  projects: [],
+  projects: [
+    {
+      name: 'My Manager (Sistema de Gerenciamento de Treinamentos)',
+      url: 'Serasa Experian',
+      description: '• Solução desenvolvida para substituir controles físicos em papel por um aplicativo digital integrado em Power Apps.\n• Permite a atribuição de treinamentos, coleta digital de assinaturas, registro de horários das sessões, lista de presença automática e controle de liberações.\n• Projeto altamente bem-sucedido que rendeu prêmio de reconhecimento interno na organização.'
+    },
+    {
+      name: 'App de Consolidação de Metas',
+      url: 'Serasa Experian',
+      description: '• Aplicativo desenvolvido para otimizar a rotina de diretores que antes perdiam horas consolidando arquivos Excel manualmente.\n• Reduziu o tempo do processo de horas por pessoa para apenas poucos minutos, fornecendo cálculos automatizados e dashboards rápidos.'
+    },
+    {
+      name: 'Aplicativos Secundários e Integrações',
+      url: 'Serasa Experian',
+      description: '• Gamificação de Treinamentos: App para incentivar o engajamento e conclusão de treinamentos corporativos de forma interativa.\n• Gerenciador de Usuários e Headcount: Sistema para alocação de equipes, controle de headcount e acessos corporativos.\n• Auditoria em Tempo Real: App de auditoria integrado que consome APIs REST de sistemas parceiros.'
+    }
+  ],
   skills: [
     'Microsoft Power Platform',
     'Power Apps Canvas',
