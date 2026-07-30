@@ -1,6 +1,8 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 const SAMPLE_RESUME = {
+  showPhoto: true,
+  photo: '/profile.jpg',
   personalInfo: {
     name: 'Alainderson De Souza Barroso',
     title: 'Desenvolvedor Power Platform',
@@ -8,7 +10,7 @@ const SAMPLE_RESUME = {
     phone: '(+55) 61 99272-0914',
     website: 'linkedin.com/in/alaindersondev/',
     location: 'São Carlos, Brasil (Disponível para modelo Remoto)',
-    summary: 'Sou desenvolvedor Power Platform com sólida experiência em criar soluções que agilizam processos e melhoram a tomada de decisão. Na Serasa Experian, consolidei e mantive aplicações distribuídas por diversos setores, entregando:\n\n• Power Apps Canvas: interfaces intuitivas, componentes reutilizáveis e lógica de negócio bem estruturada\n• Power Automate: fluxos de aprovação e integrações REST que reduziram em até 30% o tempo de validação de solicitações\n• Power BI: modelagem de dados, medidas DAX e relatórios interativos\n\nIntegro SharePoint, Excel e Dataverse para fornecer dashboards e processos automatizados de ponta a ponta. Busco novos desafios onde posso aplicar automação inteligente, melhores práticas ágeis e governança de dados para gerar alto impacto.'
+    summary: 'Sou desenvolvedor Power Platform com sólida experiência em criar soluções que agilizam processos, melhoram a tomada de decisão e integram sistemas externos via APIs REST. Na Serasa Experian, consolidei e mantive aplicações distribuídas por diversos setores, entregando:\n\n• Power Apps Canvas: interfaces intuitivas, componentes reutilizáveis e lógica de negócio bem estruturada\n• Power Automate: fluxos de aprovação e integrações REST que reduziram em até 30% o tempo de validação de solicitações\n• Power BI: modelagem de dados, medidas DAX e relatórios interativos\n\nIntegro SharePoint, Excel e Dataverse para fornecer dashboards e processos automatizados de ponta a ponta. Busco novos desafios onde posso aplicar automação inteligente, melhores práticas ágeis e governança de dados para gerar alto impacto.'
   },
   experiences: [
     {
@@ -82,6 +84,8 @@ const SAMPLE_RESUME = {
 };
 
 const BLANK_RESUME = {
+  showPhoto: false,
+  photo: '',
   personalInfo: {
     name: '',
     title: '',
@@ -105,6 +109,40 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [skillInput, setSkillInput] = useState('');
   const [langInput, setLangInput] = useState('');
+
+  // Helper to convert URL to base64
+  const convertUrlToBase64 = async (url) => {
+    try {
+      const response = await fetch(url);
+      const blob = await response.blob();
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    } catch (e) {
+      console.error("Error converting image to base64", e);
+      return '';
+    }
+  };
+
+  useEffect(() => {
+    // Load default profile photo as base64 on startup
+    const loadDefaultPhoto = async () => {
+      const base64 = await convertUrlToBase64('/profile.jpg');
+      if (base64) {
+        SAMPLE_RESUME.photo = base64;
+        setResumeData(prev => {
+          if (prev.photo === '/profile.jpg') {
+            return { ...prev, photo: base64 };
+          }
+          return prev;
+        });
+      }
+    };
+    loadDefaultPhoto();
+  }, []);
 
   // Handle personal info changes
   const handlePersonalInfoChange = (e) => {
@@ -367,6 +405,80 @@ function App() {
             {/* Personal Info Tab */}
             <div className={`form-section ${activeTab === 'personal' ? 'active' : ''}`}>
               <h2 className="form-title">Informações Pessoais</h2>
+              
+              {/* Photo Upload & Toggle Section */}
+              <div className="form-group form-group-full photo-control-card" style={{
+                background: 'rgba(30, 41, 59, 0.5)',
+                border: '1px dashed #334155',
+                borderRadius: '8px',
+                padding: '1rem',
+                marginBottom: '1.5rem',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '1.5rem',
+                flexWrap: 'wrap'
+              }}>
+                <div style={{ position: 'relative', width: '80px', height: '80px', borderRadius: '50%', backgroundColor: '#1e293b', overflow: 'hidden', border: '2px solid #10b981', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  {resumeData.photo ? (
+                    <img src={resumeData.photo} alt="Foto de perfil" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  ) : (
+                    <span style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Sem Foto</span>
+                  )}
+                </div>
+                <div style={{ flex: 1, minWidth: '200px' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: '600', marginBottom: '0.5rem', cursor: 'pointer', color: '#f1f5f9' }}>
+                    <input 
+                      type="checkbox" 
+                      checked={resumeData.showPhoto} 
+                      onChange={(e) => setResumeData(prev => ({ ...prev, showPhoto: e.target.checked }))}
+                      style={{ width: '16px', height: '16px', accentColor: '#10b981', cursor: 'pointer' }}
+                    />
+                    Exibir foto no currículo
+                  </label>
+                  <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
+                    <button 
+                      type="button" 
+                      onClick={() => document.getElementById('photo-upload-input').click()} 
+                      className="btn-add"
+                      style={{ fontSize: '0.8rem', padding: '0.35rem 0.75rem', borderRadius: '4px', cursor: 'pointer', border: '1px solid #10b981', background: 'rgba(16, 185, 129, 0.1)', color: '#10b981' }}
+                    >
+                      Alterar Foto
+                    </button>
+                    <button 
+                      type="button" 
+                      onClick={() => setResumeData(prev => ({ ...prev, photo: '' }))} 
+                      style={{ fontSize: '0.8rem', padding: '0.35rem 0.75rem', backgroundColor: 'rgba(239, 68, 68, 0.1)', color: '#ef4444', border: '1px solid #ef4444', borderRadius: '4px', cursor: 'pointer' }}
+                    >
+                      Remover
+                    </button>
+                    <button 
+                      type="button" 
+                      onClick={() => setResumeData(prev => ({ ...prev, photo: SAMPLE_RESUME.photo, showPhoto: true }))} 
+                      style={{ fontSize: '0.8rem', padding: '0.35rem 0.75rem', backgroundColor: 'transparent', border: '1px solid #475569', color: '#94a3b8', borderRadius: '4px', cursor: 'pointer', opacity: resumeData.photo === SAMPLE_RESUME.photo ? 0.5 : 1 }}
+                      disabled={resumeData.photo === SAMPLE_RESUME.photo}
+                    >
+                      Restaurar Padrão
+                    </button>
+                    <input 
+                      type="file" 
+                      id="photo-upload-input" 
+                      accept="image/*" 
+                      style={{ display: 'none' }} 
+                      onChange={(e) => {
+                        const file = e.target.files[0];
+                        if (file) {
+                          const reader = new FileReader();
+                          reader.onloadend = () => {
+                            setResumeData(prev => ({ ...prev, photo: reader.result, showPhoto: true }));
+                          };
+                          reader.readAsDataURL(file);
+                        }
+                      }}
+                    />
+                  </div>
+                </div>
+              </div>
+
               <div className="form-grid">
                 <div className="form-group form-group-full">
                   <label htmlFor="input-name">Nome Completo</label>
@@ -738,6 +850,13 @@ function App() {
                 ========================================== */}
             {templateType === 'ATS' && (
               <>
+                {resumeData.showPhoto && resumeData.photo && (
+                  <img 
+                    src={resumeData.photo} 
+                    alt="Foto de perfil" 
+                    style={{ float: 'right', width: '70px', height: '70px', borderRadius: '50%', marginLeft: '20px', border: '1px solid #cccccc', objectFit: 'cover' }} 
+                  />
+                )}
                 <div className="ats-name">{resumeData.personalInfo.name || 'Seu Nome'}</div>
                 <div className="ats-title">{resumeData.personalInfo.title || 'Seu Cargo'}</div>
                 <div className="ats-contact">
@@ -825,6 +944,13 @@ function App() {
                 <div className="ep-grid">
                   <div className="ep-left" style={{ fontSize: '10px' }}>Curriculum Vitae</div>
                   <div className="ep-right">
+                    {resumeData.showPhoto && resumeData.photo && (
+                      <img 
+                        src={resumeData.photo} 
+                        alt="Foto de perfil" 
+                        style={{ float: 'right', width: '100px', height: '110px', borderRadius: '4px', border: '1px solid #d2d7db', marginLeft: '20px', objectFit: 'cover' }} 
+                      />
+                    )}
                     <div className="ep-name">{resumeData.personalInfo.name || 'Seu Nome'}</div>
                     <div className="ep-title">{resumeData.personalInfo.title || 'Seu Cargo'}</div>
                     {resumeData.personalInfo.email && (
@@ -947,6 +1073,15 @@ function App() {
               <>
                 {/* Left Sidebar */}
                 <div className="mod-sidebar">
+                  {resumeData.showPhoto && resumeData.photo && (
+                    <div style={{ textAlign: 'center', marginBottom: '20px' }}>
+                      <img 
+                        src={resumeData.photo} 
+                        alt="Foto de perfil" 
+                        style={{ width: '100px', height: '100px', borderRadius: '50%', border: '3px solid #10b981', objectFit: 'cover' }} 
+                      />
+                    </div>
+                  )}
                   <div className="mod-side-title">Contato</div>
                   {resumeData.personalInfo.email && (
                     <div className="mod-contact-item">
@@ -1063,6 +1198,15 @@ function App() {
             {templateType === 'EXECUTIVE' && (
               <>
                 <div className="exe-hdr">
+                  {resumeData.showPhoto && resumeData.photo && (
+                    <div style={{ marginBottom: '15px', textAlign: 'center' }}>
+                      <img 
+                        src={resumeData.photo} 
+                        alt="Foto de perfil" 
+                        style={{ width: '80px', height: '80px', borderRadius: '4px', border: '1px solid #0f2d59', padding: '2px', objectFit: 'cover' }} 
+                      />
+                    </div>
+                  )}
                   <div className="exe-name">{resumeData.personalInfo.name || 'Seu Nome'}</div>
                   <div className="exe-title">{resumeData.personalInfo.title || 'Seu Cargo'}</div>
                   <div className="exe-contact">
@@ -1147,6 +1291,13 @@ function App() {
                 ========================================== */}
             {templateType === 'MINIMALIST' && (
               <>
+                {resumeData.showPhoto && resumeData.photo && (
+                  <img 
+                    src={resumeData.photo} 
+                    alt="Foto de perfil" 
+                    style={{ float: 'right', width: '70px', height: '70px', borderRadius: '50%', border: '1px solid #eeeeee', marginLeft: '20px', objectFit: 'cover' }} 
+                  />
+                )}
                 <div className="min-name">{resumeData.personalInfo.name || 'Seu Nome'}</div>
                 <div className="min-title">{resumeData.personalInfo.title || 'Seu Cargo'}</div>
                 <div className="min-contact">

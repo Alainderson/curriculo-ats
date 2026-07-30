@@ -5,7 +5,9 @@ import java.util.List;
 
 @Data
 public class ResumeData {
-    private String templateType; // e.g. "ATS", "EUROPASS", "MODERN", "EXECUTIVE", "MINIMALIST"
+    private String templateType;
+    private boolean showPhoto;
+    private String photo;
     private PersonalInfo personalInfo;
     private List<Experience> experiences;
     private List<Education> education;

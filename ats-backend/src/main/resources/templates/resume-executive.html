@@ -109,6 +109,10 @@
 
     <!-- Header Section -->
     <div class="header">
+        <div th:if="${resume.showPhoto and resume.photo != null and !resume.photo.isEmpty()}" style="margin-bottom: 15px; text-align: center;">
+            <img th:src="${resume.photo}" 
+                 style="width: 80px; height: 80px; border-radius: 4px; border: 1px solid #0f2d59; padding: 2px;" />
+        </div>
         <div class="name" th:text="${resume.personalInfo.name}">John Doe</div>
         <div class="title" th:text="${resume.personalInfo.title}">Software Engineer</div>
         <div class="contact-info">

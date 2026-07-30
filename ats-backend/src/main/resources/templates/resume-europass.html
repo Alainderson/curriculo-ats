@@ -112,6 +112,9 @@
                 <div style="font-size: 11pt; color: #005fa9; margin-top: 10px;">CURRICULUM VITAE</div>
             </td>
             <td class="right-cell">
+                <img th:if="${resume.showPhoto and resume.photo != null and !resume.photo.isEmpty()}" 
+                     th:src="${resume.photo}" 
+                     style="float: right; width: 100px; height: 110px; border-radius: 4px; border: 1px solid #d2d7db; margin-left: 20px;" />
                 <div class="header-name" th:text="${resume.personalInfo.name}">John Doe</div>
                 <div class="header-title" th:text="${resume.personalInfo.title}">Software Engineer</div>
                 
@@ -119,7 +122,7 @@
                     <span class="contact-label">Email:</span> <span th:text="${resume.personalInfo.email}">john@email.com</span>
                 </div>
                 <div class="contact-row" th:if="${resume.personalInfo.phone != null and !resume.personalInfo.phone.isEmpty()}">
-                    <span class="contact-label">Phone:</span> <span th:text="${resume.resume.personalInfo.phone}">+1 234 567</span>
+                    <span class="contact-label">Phone:</span> <span th:text="${resume.personalInfo.phone}">+1 234 567</span>
                 </div>
                 <div class="contact-row" th:if="${resume.personalInfo.location != null and !resume.personalInfo.location.isEmpty()}">
                     <span class="contact-label">Address:</span> <span th:text="${resume.personalInfo.location}">New York</span>

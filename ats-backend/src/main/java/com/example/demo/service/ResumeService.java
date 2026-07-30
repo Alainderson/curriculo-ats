@@ -6,6 +6,8 @@ import org.springframework.stereotype.Service;
 import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.context.Context;
 import org.xhtmlrenderer.pdf.ITextRenderer;
+import org.xhtmlrenderer.extend.ReplacedElementFactory;
+import com.example.demo.config.Base64ReplacedElementFactory;
 
 import java.io.ByteArrayOutputStream;
 import java.util.Arrays;
@@ -44,6 +46,12 @@ public class ResumeService {
         // 4. Compile HTML to PDF using Flying Saucer
         try (ByteArrayOutputStream outputStream = new ByteArrayOutputStream()) {
             ITextRenderer renderer = new ITextRenderer();
+            
+            // Set custom element factory to parse inline base64 images
+            ReplacedElementFactory elementFactory = new Base64ReplacedElementFactory(
+                renderer.getSharedContext().getReplacedElementFactory()
+            );
+            renderer.getSharedContext().setReplacedElementFactory(elementFactory);
             
             // Set document content
             renderer.setDocumentFromString(htmlContent);
