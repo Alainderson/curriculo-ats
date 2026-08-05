@@ -7,34 +7,34 @@ const SAMPLE_RESUME = {
   photo: '/profile.jpg',
   personalInfo: {
     name: 'Alainderson De Souza Barroso',
-    title: 'Desenvolvedor Power Platform',
+    title: 'Desenvolvedor Power Platform Pleno',
     email: 'alaindersonsouza@gmail.com',
     phone: '(+55) 61 99272-0914',
     website: 'linkedin.com/in/alaindersondev/',
     location: 'São Carlos, Brasil (Disponível para modelo Remoto)',
-    summary: 'Sou desenvolvedor Power Platform com sólida experiência em criar soluções que agilizam processos, melhoram a tomada de decisão e integram sistemas externos via APIs REST. Na Serasa Experian, consolidei e mantive aplicações distribuídas por diversos setores, entregando:\n\n• Power Apps Canvas: interfaces intuitivas, componentes reutilizáveis e lógica de negócio bem estruturada\n• Power Automate: fluxos de aprovação e integrações REST que reduziram em até 30% o tempo de validação de solicitações\n• Power BI: modelagem de dados, medidas DAX e relatórios interativos\n\nIntegro SharePoint, Excel e Dataverse para fornecer dashboards e processos automatizados de ponta a ponta. Busco novos desafios onde posso aplicar automação inteligente, melhores práticas ágeis e governança de dados para gerar alto impacto.'
+    summary: 'Desenvolvedor Power Platform Pleno com mais de 3 anos de sólida experiência em desenvolvimento low-code, automação inteligente de processos e integração de sistemas corporativos. Especialista no desenvolvimento de aplicativos complexos utilizando Canvas Apps e Model-driven Apps, com domínio avançado de lógica com Power Fx, fluxos sofisticados no Power Automate (Cloud e Desktop/RPA) e modelagem de dados relacionais no Dataverse. Experiência na criação e consumo de APIs REST, conectores personalizados e governança da plataforma (Center of Excellence - CoE). Vivência prática em modelagem com SQL Server, SharePoint e Power BI, além de integrações modernas utilizando Inteligência Artificial (AI Builder) e LLMs.'
   },
   experiences: [
     {
       company: 'Serasa Experian',
-      position: 'Analista de Remuneração Variável Pleno',
+      position: 'Analista de Remuneração Variável Pleno (Power Platform / Dados)',
       startDate: 'Nov de 2025',
       endDate: 'Presente',
-      description: '• Responsável pela execução e validação de cálculos de remuneração variável com base em dados de vendas, metas e carteiras. Atua na manipulação e cruzamento de grandes volumes de dados utilizando SQL no ambiente Databricks (Azure).\n• Foco constante no desenvolvimento de soluções utilizando Power Apps para criar interfaces rápidas e automatizadas de controle e auditoria de metas, aproveitando minhas habilidades de desenvolvimento low-code.\n• Desenvolvimento de dashboards no Power BI, Excel e Tableau para suporte analítico à governança de dados organizacionais.'
+      description: '• Desenvolvimento e sustentação de soluções avançadas com Power Platform (Canvas e Model-driven Apps) para auditoria e controle de metas e remuneração variável corporativa, gerando interfaces em Power Fx integradas de forma nativa ao Dataverse.\n• Criação de fluxos complexos no Power Automate para processamento assíncrono de dados, automatizando aprovações e validações críticas de cálculo.\n• Manipulação e modelagem de dados relacionais complexos em bancos de dados utilizando queries SQL no ambiente Azure Databricks.\n• Desenvolvimento de painéis gerenciais em Power BI com cálculos complexos via DAX e integração direta com o Microsoft Dataverse e SQL Server.'
     },
     {
       company: 'Serasa Experian',
-      position: 'Analista de Planejamento Operacional I',
+      position: 'Analista de Planejamento Operacional I (Especialista Power Platform)',
       startDate: 'Set de 2024',
       endDate: 'Nov de 2025',
-      description: '• Atuação amplamente voltada ao desenvolvimento de soluções low-code robustas em Microsoft Power Apps (Canvas), aproveitando minhas habilidades para criar interfaces intuitivas e sistemas integrados.\n• Automatização de fluxos de processos de ponta a ponta utilizando Power Automate (Cloud e Desktop) e integrações via APIs REST com plataformas parceiras (como Typeform, Zoom e Calendly).\n• Reestruturação de bases de dados integrando SharePoint, Microsoft 365 e Dataverse, reduzindo gargalos operacionais críticos e otimizando a rotina operacional das equipes.'
+      description: '• Atuação focada na arquitetura, desenvolvimento de ponta a ponta e governança de soluções corporativas baseadas em Canvas Apps e fluxos integrados no Power Automate (Cloud e Desktop).\n• Integração avançada via APIs REST e criação de conectores customizados com plataformas externas (Typeform, Zoom, Calendly), além de implementações experimentais de IA (AI Builder e APIs de LLMs).\n• Modelagem lógica de dados e relacionamento entre tabelas utilizando Dataverse e listas de SharePoint como backend escalável, reduzindo gargalos de consolidação em até 95%.'
     },
     {
       company: 'Serasa Experian',
-      position: 'Assistente de Capacitação II',
+      position: 'Assistente de Capacitação II (Desenvolvedor Power Platform)',
       startDate: 'Nov de 2022',
       endDate: 'Set de 2024',
-      description: '• Atuação com foco principal no desenvolvimento e manutenção de aplicativos corporativos em Power Apps para suprir necessidades de automatização e gerenciamento interno de equipes e treinamentos.\n• Utilização de fluxos do Power Automate e conexões com SharePoint e Excel para controle ágil de dados organizacionais, eliminando de forma definitiva os antigos controles por papel.'
+      description: '• Desenvolvimento ágil e manutenção de aplicativos corporativos em Power Apps para controle interno de treinamentos e alocação de pessoal (headcount).\n• Criação de automações complexas em Power Automate conectadas a bases relacionais no SharePoint e Excel, eliminando processos manuais baseados em papel e reduzindo o tempo de consolidação das operações.'
     }
   ],
   education: [
@@ -65,24 +65,24 @@ const SAMPLE_RESUME = {
   ],
   skills: [
     'Microsoft Power Platform',
-    'Power Apps Canvas',
-    'Power Automate (Cloud/Desktop)',
+    'Power Apps (Canvas & Model-driven)',
+    'Power Automate (Cloud & Desktop / RPA)',
+    'Dataverse (Modelagem Relacional)',
+    'Power Fx',
     'Power BI (DAX / Medidas)',
-    'Dataverse',
-    'Power Query',
-    'APIs REST',
+    'APIs REST / Conectores Customizados',
+    'Inteligência Artificial (AI Builder & LLMs)',
     'SharePoint',
     'Microsoft 365',
-    'Microsoft Teams',
-    'Governança e CoE',
-    'SQL',
-    'C#',
-    '.NET',
-    'Excel',
-    'Tableau',
-    'Azure Databricks'
+    'SQL Server',
+    'Azure Databricks',
+    'Governança (CoE) & ALM',
+    'C# / .NET'
   ],
-  languages: []
+  languages: [
+    'Português (Nativo)',
+    'Inglês (Técnico / Leitura)'
+  ]
 };
 
 const BLANK_RESUME = {
