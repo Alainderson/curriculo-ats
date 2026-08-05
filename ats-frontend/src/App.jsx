@@ -12,7 +12,7 @@ const SAMPLE_RESUME = {
     phone: '(+55) 61 99272-0914',
     website: 'linkedin.com/in/alaindersondev/',
     location: 'São Carlos, Brasil (Disponível para modelo Remoto)',
-    summary: 'Desenvolvedor Power Platform Pleno com mais de 3 anos de sólida experiência em desenvolvimento low-code, automação inteligente de processos e integração de sistemas corporativos. Especialista no desenvolvimento de aplicativos complexos utilizando Canvas Apps e Model-driven Apps, com domínio avançado de lógica com Power Fx, fluxos sofisticados no Power Automate (Cloud e Desktop/RPA) e modelagem de dados relacionais no Dataverse. Experiência na criação e consumo de APIs REST, conectores personalizados e governança da plataforma (Center of Excellence - CoE). Vivência prática em modelagem com SQL Server, SharePoint e Power BI, além de integrações modernas utilizando Inteligência Artificial (AI Builder) e LLMs.'
+    summary: 'Desenvolvedor Power Platform Pleno com mais de 3 anos de sólida trajetória em engenharia de soluções low-code, automação inteligente de processos (BPA/RPA) e integração de ecossistemas corporativos. Especialista na concepção de aplicações complexas utilizando Canvas Apps e Model-driven Apps, com domínio avançado de Power Fx, fluxos integrados no Power Automate (Cloud/Desktop) e modelagem de dados relacionais avançada no Microsoft Dataverse. Experiência consistente na criação e consumo de APIs REST, conectores personalizados e governança de ambientes através de Center of Excellence (CoE). Vivência prática em modelagem SQL Server, SharePoint, Power BI para inteligência de dados, além de inovações aplicando Inteligência Artificial (AI Builder) e integrações de LLMs.'
   },
   experiences: [
     {
