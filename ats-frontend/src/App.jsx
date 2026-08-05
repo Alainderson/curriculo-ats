@@ -1219,19 +1219,19 @@ function App() {
 
                 {resumeData.personalInfo.summary && (
                   <div className="exe-section">
-                    <div className="exe-section-title">Resumo Executivo</div>
+                    <div className="exe-section-title">{i18n.summary_executive}</div>
                     <p className="exe-desc" style={{ marginTop: 0 }}>{resumeData.personalInfo.summary}</p>
                   </div>
                 )}
 
                 {resumeData.experiences.length > 0 && (
                   <div className="exe-section">
-                    <div className="exe-section-title">Experiência Profissional</div>
+                    <div className="exe-section-title">{i18n.experience_executive}</div>
                     {resumeData.experiences.map((exp, index) => (
                       <div key={index} className="exe-item">
                         <div className="exe-item-hdr">
                           <span>{exp.position}</span>
-                          <span className="exe-item-date">{exp.startDate} - {exp.endDate || 'Presente'}</span>
+                          <span className="exe-item-date">{exp.startDate} - {exp.endDate || i18n.present}</span>
                         </div>
                         <div className="exe-item-sub">{exp.company}</div>
                         {exp.description && <p className="exe-desc">{exp.description}</p>}
@@ -1242,11 +1242,11 @@ function App() {
 
                 {resumeData.education.length > 0 && (
                   <div className="exe-section">
-                    <div className="exe-section-title">Formação</div>
+                    <div className="exe-section-title">{i18n.education_executive}</div>
                     {resumeData.education.map((edu, index) => (
                       <div key={index} className="exe-item">
                         <div className="exe-item-hdr">
-                          <span>{edu.degree} em {edu.fieldOfStudy}</span>
+                          <span>{edu.degree} {i18n.in_connector} {edu.fieldOfStudy}</span>
                           <span className="exe-item-date">{edu.startDate} - {edu.endDate}</span>
                         </div>
                         <div className="exe-item-sub">{edu.institution}</div>
@@ -1257,7 +1257,7 @@ function App() {
 
                 {resumeData.projects.length > 0 && (
                   <div className="exe-section">
-                    <div className="exe-section-title">Projetos Selecionados</div>
+                    <div className="exe-section-title">{i18n.projects_executive}</div>
                     {resumeData.projects.map((proj, index) => (
                       <div key={index} className="exe-item">
                         <div className="exe-item-hdr">
@@ -1272,14 +1272,14 @@ function App() {
 
                 {resumeData.skills.length > 0 && (
                   <div className="exe-section">
-                    <div className="exe-section-title">Competências Principais</div>
+                    <div className="exe-section-title">{i18n.skills_executive}</div>
                     <div className="exe-inline-list">{resumeData.skills.join('  |  ')}</div>
                   </div>
                 )}
 
                 {resumeData.languages.length > 0 && (
                   <div className="exe-section">
-                    <div className="exe-section-title">Idiomas</div>
+                    <div className="exe-section-title">{i18n.languages_executive}</div>
                     <div className="exe-inline-list">{resumeData.languages.join('  |  ')}</div>
                   </div>
                 )}
@@ -1309,19 +1309,19 @@ function App() {
 
                 {resumeData.personalInfo.summary && (
                   <div className="min-section">
-                    <div className="min-section-title">Resumo</div>
+                    <div className="min-section-title">{i18n.summary_minimalist}</div>
                     <p className="min-desc" style={{ marginTop: 0 }}>{resumeData.personalInfo.summary}</p>
                   </div>
                 )}
 
                 {resumeData.experiences.length > 0 && (
                   <div className="min-section">
-                    <div className="min-section-title">Experiência</div>
+                    <div className="min-section-title">{i18n.experience_minimalist}</div>
                     {resumeData.experiences.map((exp, index) => (
                       <div key={index} className="min-item">
                         <div className="min-item-hdr">
                           <span>{exp.position}</span>
-                          <span className="min-item-date">{exp.startDate} - {exp.endDate || 'Presente'}</span>
+                          <span className="min-item-date">{exp.startDate} - {exp.endDate || i18n.present}</span>
                         </div>
                         <div className="min-item-sub">{exp.company}</div>
                         {exp.description && <p className="min-desc">{exp.description}</p>}
@@ -1332,11 +1332,11 @@ function App() {
 
                 {resumeData.education.length > 0 && (
                   <div className="min-section">
-                    <div className="min-section-title">Educação</div>
+                    <div className="min-section-title">{i18n.education_minimalist}</div>
                     {resumeData.education.map((edu, index) => (
                       <div key={index} className="min-item">
                         <div className="min-item-hdr">
-                          <span>{edu.degree} em {edu.fieldOfStudy}</span>
+                          <span>{edu.degree} {i18n.in_connector} {edu.fieldOfStudy}</span>
                           <span className="min-item-date">{edu.startDate} - {edu.endDate}</span>
                         </div>
                         <div className="min-item-sub">{edu.institution}</div>
@@ -1347,7 +1347,7 @@ function App() {
 
                 {resumeData.projects.length > 0 && (
                   <div className="min-section">
-                    <div className="min-section-title">Projetos</div>
+                    <div className="min-section-title">{i18n.projects_minimalist}</div>
                     {resumeData.projects.map((proj, index) => (
                       <div key={index} className="min-item">
                         <div className="min-item-hdr">
@@ -1362,7 +1362,7 @@ function App() {
 
                 {resumeData.skills.length > 0 && (
                   <div className="min-section">
-                    <div className="min-section-title">Habilidades</div>
+                    <div className="min-section-title">{i18n.skills_minimalist}</div>
                     <div className="min-tags">
                       {resumeData.skills.map((skill, index) => (
                         <span key={index} className="min-tag">{skill}</span>
@@ -1373,7 +1373,7 @@ function App() {
 
                 {resumeData.languages.length > 0 && (
                   <div className="min-section">
-                    <div className="min-section-title">Idiomas</div>
+                    <div className="min-section-title">{i18n.languages_minimalist}</div>
                     <div className="min-tags">
                       {resumeData.languages.map((lang, index) => (
                         <span key={index} className="min-tag">{lang}</span>

@@ -6,6 +6,7 @@ import java.util.List;
 @Data
 public class ResumeData {
     private String templateType;
+    private String language;
     private boolean showPhoto;
     private String photo;
     private PersonalInfo personalInfo;

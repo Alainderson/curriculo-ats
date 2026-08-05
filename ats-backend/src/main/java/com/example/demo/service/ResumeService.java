@@ -22,9 +22,9 @@ public class ResumeService {
     private static final List<String> ALLOWED_TEMPLATES = Arrays.asList("ats", "europass", "modern", "executive", "minimalist");
 
     public byte[] generateResumePdf(ResumeData data) throws Exception {
-        // 1. Create Thymeleaf context and set variables
         Context context = new Context();
         context.setVariable("resume", data);
+        context.setVariable("i18n", com.example.demo.util.Translations.get(data.getLanguage()));
 
         // 2. Resolve template type
         String templateType = data.getTemplateType();

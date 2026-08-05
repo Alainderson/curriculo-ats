@@ -135,7 +135,7 @@
 
         <!-- Summary -->
         <tr th:if="${resume.personalInfo.summary != null and !resume.personalInfo.summary.isEmpty()}">
-            <td class="left-cell" style="margin-top: 10px;">Sobre mim</td>
+            <td class="left-cell" style="margin-top: 10px;" th:text="${i18n.summary_europass}">Sobre mim</td>
             <td class="right-cell">
                 <div class="item-desc" th:text="${resume.personalInfo.summary}">Summary text goes here.</div>
             </td>
@@ -143,12 +143,12 @@
 
         <!-- Experience -->
         <tr th:if="${resume.experiences != null and !resume.experiences.isEmpty()}">
-            <td class="left-cell">Experiência Profissional</td>
+            <td class="left-cell" th:text="${i18n.experience_europass}">Experiência Profissional</td>
             <td class="right-cell">
                 <div class="section-row" th:each="exp, iter : ${resume.experiences}" th:style="${iter.index == 0} ? 'margin-top: 0;' : 'margin-top: 15px;'">
                     <div class="item-title" th:text="${exp.position}">Position</div>
                     <div class="item-subtitle" th:text="${exp.company}">Company</div>
-                    <div class="item-date" th:text="${exp.startDate + ' - ' + (exp.endDate != null and !exp.endDate.isEmpty() ? exp.endDate : 'Presente')}">Jan 2020 - Presente</div>
+                    <div class="item-date" th:text="${exp.startDate + ' - ' + (exp.endDate != null and !exp.endDate.isEmpty() ? exp.endDate : i18n.present)}">Jan 2020 - Presente</div>
                     <div class="item-desc" th:text="${exp.description}">Description</div>
                 </div>
             </td>
@@ -156,10 +156,10 @@
 
         <!-- Education -->
         <tr th:if="${resume.education != null and !resume.education.isEmpty()}">
-            <td class="left-cell">Educação e Formação</td>
+            <td class="left-cell" th:text="${i18n.education_europass}">Educação e Formação</td>
             <td class="right-cell">
                 <div class="section-row" th:each="edu, iter : ${resume.education}" th:style="${iter.index == 0} ? 'margin-top: 0;' : 'margin-top: 15px;'">
-                    <div class="item-title" th:text="${edu.degree + ' em ' + edu.fieldOfStudy}">Degree</div>
+                    <div class="item-title" th:text="${edu.degree + ' ' + i18n.in_connector + ' ' + edu.fieldOfStudy}">Degree</div>
                     <div class="item-subtitle" th:text="${edu.institution}">Institution</div>
                     <div class="item-date" th:text="${edu.startDate + ' - ' + edu.endDate}">2016 - 2020</div>
                 </div>
@@ -168,7 +168,7 @@
 
         <!-- Projects -->
         <tr th:if="${resume.projects != null and !resume.projects.isEmpty()}">
-            <td class="left-cell">Projetos</td>
+            <td class="left-cell" th:text="${i18n.projects_europass}">Projetos</td>
             <td class="right-cell">
                 <div class="section-row" th:each="proj, iter : ${resume.projects}" th:style="${iter.index == 0} ? 'margin-top: 0;' : 'margin-top: 15px;'">
                     <div class="item-title" th:text="${proj.name}">Project Name</div>
@@ -180,7 +180,7 @@
 
         <!-- Skills -->
         <tr th:if="${resume.skills != null and !resume.skills.isEmpty()}">
-            <td class="left-cell">Competências</td>
+            <td class="left-cell" th:text="${i18n.skills_europass}">Competências</td>
             <td class="right-cell">
                 <div class="skill-group">
                     <span class="skill-tag" th:each="skill : ${resume.skills}" th:text="${skill}">Java</span>
@@ -190,7 +190,7 @@
 
         <!-- Languages -->
         <tr th:if="${resume.languages != null and !resume.languages.isEmpty()}">
-            <td class="left-cell">Idiomas</td>
+            <td class="left-cell" th:text="${i18n.languages_europass}">Idiomas</td>
             <td class="right-cell">
                 <div class="skill-group">
                     <span class="skill-tag" th:each="lang : ${resume.languages}" th:text="${lang}">English</span>
